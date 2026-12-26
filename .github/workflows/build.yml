@@ -1,0 +1,457 @@
+# ============================================================
+# ZWRT U-Boot 云编译（build 工作流）
+# 版本：Beta V1.0
+# 更新日期：2026-12-26
+# 作者：CarrolChen
+# 说明：由 sync.yml 在上游有新提交时调用，也可手动 workflow_dispatch。
+#       流程：prepare（检查上游 + 暖缓存）→ build（分片矩阵并发编译）
+#             → verify-and-release（回归测试 + 打包 + 发布 Release）
+#       下载门户由 pages.yml 在构建成功后自动重建部署。
+# ============================================================
+name: Build ZWRT U-Boot
+
+on:
+  workflow_call:
+    inputs:
+      upstream_ref:
+        description: "Upstream fxfall/zwrt-uboot branch, tag, or commit SHA"
+        required: false
+        default: "main"
+        type: string
+      boards_filter:
+        description: "Optional space/comma-separated board slugs to build (empty = all)"
+        required: false
+        default: ""
+        type: string
+      shards:
+        description: "Number of parallel build shards (1/2/4/6/8)"
+        required: false
+        default: "4"
+        type: string
+      publish_release:
+        description: "Publish GitHub Release"
+        required: false
+        default: true
+        type: boolean
+      force_rebuild:
+        description: "Force rebuild and update release even if upstream commit already released"
+        required: false
+        default: false
+        type: boolean
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "Upstream fxfall/zwrt-uboot branch, tag, or commit SHA"
+        required: false
+        default: "main"
+        type: string
+      boards_filter:
+        description: "Optional space/comma-separated board slugs to build (empty = all)"
+        required: false
+        default: ""
+        type: string
+      shards:
+        description: "Number of parallel build shards"
+        required: false
+        default: "4"
+        type: choice
+        options:
+          - "4"
+          - "6"
+          - "2"
+          - "8"
+          - "1"
+      publish_release:
+        description: "Publish GitHub Release"
+        required: false
+        default: true
+        type: boolean
+      force_rebuild:
+        description: "Force rebuild and update release even if upstream commit already released"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: zwrt-uboot-build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_REPO: fxfall/zwrt-uboot
+  TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+  TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+  APT_CACHE_VERSION: v1
+  CCACHE_SCHEMA_VERSION: v1
+
+jobs:
+  prepare:
+    name: Check Upstream & Warm Caches
+    runs-on: ubuntu-24.04
+    outputs:
+      should_build: ${{ steps.upstream.outputs.should_build }}
+      should_release: ${{ steps.upstream.outputs.should_release }}
+      is_custom_filter: ${{ steps.upstream.outputs.is_custom_filter }}
+      upstream_ref: ${{ steps.upstream.outputs.upstream_ref }}
+      upstream_sha: ${{ steps.upstream.outputs.upstream_sha }}
+      upstream_short: ${{ steps.upstream.outputs.upstream_short }}
+      uboot_version: ${{ steps.discover.outputs.uboot_version }}
+      release_tag: ${{ steps.discover.outputs.release_tag }}
+      image_id: ${{ steps.runner_meta.outputs.image_id }}
+      nproc: ${{ steps.runner_meta.outputs.nproc }}
+      matrix: ${{ steps.discover.outputs.matrix }}
+    steps:
+      - name: Checkout builder repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check upstream commit & existing releases
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_REF: ${{ inputs.upstream_ref || 'main' }}
+          INPUT_FILTER: ${{ inputs.boards_filter || '' }}
+          INPUT_PUBLISH: ${{ inputs.publish_release }}
+          INPUT_FORCE: ${{ inputs.force_rebuild }}
+        run: |
+          set -euo pipefail
+          input_ref="${INPUT_REF:-main}"
+          input_filter="${INPUT_FILTER:-}"
+          input_publish="${INPUT_PUBLISH:-true}"
+          input_force="${INPUT_FORCE:-false}"
+
+          if [[ "${input_ref}" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            sha="${input_ref}"
+          else
+            sha="$(git ls-remote "https://github.com/${UPSTREAM_REPO}.git" \
+              "refs/heads/${input_ref}" "refs/tags/${input_ref}^{}" "refs/tags/${input_ref}" \
+              | head -n 1 | awk '{print $1}')"
+          fi
+          if [[ -z "${sha}" ]]; then
+            echo "ERROR: Could not resolve ref '${input_ref}' on https://github.com/${UPSTREAM_REPO}" >&2
+            exit 1
+          fi
+          short_sha="${sha:0:7}"
+
+          existing_tag="$(gh release list --repo "${GITHUB_REPOSITORY}" --limit 50 --json tagName \
+            --jq ".[] | select(.tagName | endswith(\"-g${short_sha}\")) | .tagName" | head -n 1 || true)"
+
+          is_custom="false"
+          if [[ -n "${input_filter// /}" ]]; then
+            is_custom="true"
+          fi
+
+          should_build="true"
+          should_release="false"
+
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_call" ]]; then
+            # Sync workflow has already verified that no release exists for this upstream SHA.
+            if [[ -n "${existing_tag}" ]]; then
+              echo "Upstream ${UPSTREAM_REPO}@${short_sha} already released as '${existing_tag}'; skipping build."
+              should_build="false"
+              should_release="false"
+            elif [[ "${input_publish}" == "true" ]]; then
+              should_release="true"
+            fi
+          elif [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            if [[ -n "${existing_tag}" && "${input_force}" != "true" && "${is_custom}" == "false" ]]; then
+              echo "Release '${existing_tag}' already exists for ${short_sha}; running build verification only (set force_rebuild=true to overwrite)."
+              should_release="false"
+            elif [[ "${input_publish}" == "true" ]]; then
+              should_release="true"
+            fi
+          else
+            # Fallback when called from sync with caller event schedule/manual or other event.
+            if [[ -z "${existing_tag}" && "${input_publish}" == "true" ]]; then
+              should_release="true"
+            elif [[ -n "${existing_tag}" ]]; then
+              should_build="false"
+            fi
+          fi
+
+          {
+            echo "upstream_ref=${input_ref}"
+            echo "upstream_sha=${sha}"
+            echo "upstream_short=${short_sha}"
+            echo "should_build=${should_build}"
+            echo "should_release=${should_release}"
+            echo "is_custom_filter=${is_custom}"
+          } >> "${GITHUB_OUTPUT}"
+
+          echo "Resolved ${UPSTREAM_REPO} (${input_ref}) -> ${sha} (short=${short_sha}, existing_tag='${existing_tag}', build=${should_build}, release=${should_release})"
+
+      - name: Collect runner cache metadata
+        id: runner_meta
+        if: steps.upstream.outputs.should_build == 'true'
+        run: |
+          image_id="${ImageOS:-ubuntu24}-${ImageVersion:-unknown}"
+          nproc_val="$(nproc)"
+          echo "image_id=${image_id}" >> "${GITHUB_OUTPUT}"
+          echo "nproc=${nproc_val}" >> "${GITHUB_OUTPUT}"
+          echo "Runner cache key metadata: image_id=${image_id}, nproc=${nproc_val}"
+
+      - name: Cache apt .deb packages
+        if: steps.upstream.outputs.should_build == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/apt-debs
+          key: zwrt-apt-${{ env.APT_CACHE_VERSION }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.runner_meta.outputs.image_id }}
+
+      - name: Install host build dependencies
+        if: steps.upstream.outputs.should_build == 'true'
+        run: ./scripts/setup_deps.sh
+
+      - name: Cache Bootlin ARM64 musl cross-toolchain
+        if: steps.upstream.outputs.should_build == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.zwrt-toolchain
+          key: zwrt-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ env.TOOLCHAIN_NAME }}
+
+      - name: Setup ARM64 musl cross-toolchain
+        if: steps.upstream.outputs.should_build == 'true'
+        run: ./scripts/setup_toolchain.sh
+
+      - name: Checkout upstream zwrt-uboot
+        if: steps.upstream.outputs.should_build == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.UPSTREAM_REPO }}
+          ref: ${{ steps.upstream.outputs.upstream_sha }}
+          path: upstream-uboot
+          fetch-depth: 1
+
+      - name: Discover all U-Boot targets and build shards
+        id: discover
+        if: steps.upstream.outputs.should_build == 'true'
+        env:
+          INPUT_FILTER: ${{ inputs.boards_filter || '' }}
+          INPUT_SHARDS: ${{ inputs.shards || '4' }}
+        run: |
+          set -euo pipefail
+          python3 ./scripts/discover_targets.py \
+            --uboot-root upstream-uboot \
+            --shards "${INPUT_SHARDS}" \
+            --boards-filter "${INPUT_FILTER}" \
+            --manifest-out build-metadata/manifest.json \
+            --matrix-out build-metadata/matrix.json
+
+          uboot_ver="$(python3 -c 'import json; print(json.load(open("build-metadata/matrix.json"))["uboot_version"])')"
+          seed_targets="$(python3 -c 'import json; print(json.load(open("build-metadata/matrix.json"))["seed_targets"])')"
+          shards_json="$(python3 -c 'import json; print(json.dumps(json.load(open("build-metadata/matrix.json"))["shards"]))')"
+
+          short_sha="${{ steps.upstream.outputs.upstream_short }}"
+          if [[ "${{ steps.upstream.outputs.is_custom_filter }}" == "true" ]]; then
+            release_tag="v${uboot_ver}-g${short_sha}-custom"
+          else
+            release_tag="v${uboot_ver}-g${short_sha}"
+          fi
+
+          {
+            echo "uboot_version=${uboot_ver}"
+            echo "seed_targets=${seed_targets}"
+            echo "release_tag=${release_tag}"
+            echo "matrix=${shards_json}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Upload target metadata
+        if: steps.upstream.outputs.should_build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-metadata
+          path: build-metadata/manifest.json
+          retention-days: 1
+
+      - name: Cache shared seed ccache
+        id: seed_ccache
+        if: steps.upstream.outputs.should_build == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: zwrt-ccache-${{ env.CCACHE_SCHEMA_VERSION }}-${{ env.TOOLCHAIN_NAME }}-${{ runner.arch }}-nproc${{ steps.runner_meta.outputs.nproc }}-seed-${{ steps.upstream.outputs.upstream_sha }}
+          restore-keys: |
+            zwrt-ccache-${{ env.CCACHE_SCHEMA_VERSION }}-${{ env.TOOLCHAIN_NAME }}-${{ runner.arch }}-nproc${{ steps.runner_meta.outputs.nproc }}-seed-
+            zwrt-ccache-${{ env.CCACHE_SCHEMA_VERSION }}-${{ env.TOOLCHAIN_NAME }}-${{ runner.arch }}-nproc${{ steps.runner_meta.outputs.nproc }}-
+
+      - name: Warm shared ccache & build zwrt-bootctl
+        if: steps.upstream.outputs.should_build == 'true'
+        run: |
+          set -euo pipefail
+          seed_targets=""
+          if [[ "${{ steps.seed_ccache.outputs.cache-hit }}" != "true" ]]; then
+            seed_targets="${{ steps.discover.outputs.seed_targets }}"
+          else
+            echo "[seed] Exact seed ccache hit for ${{ steps.upstream.outputs.upstream_short }}; skipping warmup compilation."
+          fi
+
+          ./scripts/build_shard.sh \
+            --uboot-root upstream-uboot \
+            --manifest build-metadata/manifest.json \
+            --targets "${seed_targets}" \
+            --out-dir seed-out \
+            --shard-id 0 \
+            --seed-only \
+            --build-bootctl
+
+      - name: Upload zwrt-bootctl binary
+        if: steps.upstream.outputs.should_build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: zwrt-bootctl
+          path: seed-out/tools/zwrt-bootctl-linux-arm64
+          retention-days: 1
+
+  build:
+    name: Build ${{ matrix.shard.name }}
+    needs: prepare
+    if: needs.prepare.outputs.should_build == 'true'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Checkout builder repository
+        uses: actions/checkout@v4
+
+      - name: Download target metadata
+        uses: actions/download-artifact@v4
+        with:
+          name: build-metadata
+          path: build-metadata
+
+      - name: Restore apt .deb cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/apt-debs
+          key: zwrt-apt-${{ env.APT_CACHE_VERSION }}-${{ runner.os }}-${{ runner.arch }}-${{ needs.prepare.outputs.image_id }}
+
+      - name: Install host build dependencies
+        run: ./scripts/setup_deps.sh
+
+      - name: Restore Bootlin ARM64 musl cross-toolchain cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.zwrt-toolchain
+          key: zwrt-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ env.TOOLCHAIN_NAME }}
+
+      - name: Verify ARM64 musl cross-toolchain
+        run: ./scripts/setup_toolchain.sh
+
+      - name: Restore & save shard ccache (seeded from prepare)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: zwrt-ccache-${{ env.CCACHE_SCHEMA_VERSION }}-${{ env.TOOLCHAIN_NAME }}-${{ runner.arch }}-nproc${{ needs.prepare.outputs.nproc }}-shard${{ matrix.shard.id }}-${{ needs.prepare.outputs.upstream_sha }}
+          restore-keys: |
+            zwrt-ccache-${{ env.CCACHE_SCHEMA_VERSION }}-${{ env.TOOLCHAIN_NAME }}-${{ runner.arch }}-nproc${{ needs.prepare.outputs.nproc }}-seed-${{ needs.prepare.outputs.upstream_sha }}
+            zwrt-ccache-${{ env.CCACHE_SCHEMA_VERSION }}-${{ env.TOOLCHAIN_NAME }}-${{ runner.arch }}-nproc${{ needs.prepare.outputs.nproc }}-shard${{ matrix.shard.id }}-
+            zwrt-ccache-${{ env.CCACHE_SCHEMA_VERSION }}-${{ env.TOOLCHAIN_NAME }}-${{ runner.arch }}-nproc${{ needs.prepare.outputs.nproc }}-seed-
+
+      - name: Checkout upstream zwrt-uboot
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.UPSTREAM_REPO }}
+          ref: ${{ needs.prepare.outputs.upstream_sha }}
+          path: upstream-uboot
+          fetch-depth: 1
+
+      - name: Build U-Boot images & static ARM64 installers
+        run: |
+          ./scripts/build_shard.sh \
+            --uboot-root upstream-uboot \
+            --manifest build-metadata/manifest.json \
+            --targets "${{ matrix.shard.targets }}" \
+            --out-dir shard-out \
+            --shard-id "${{ matrix.shard.id }}"
+
+      - name: Upload shard build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-out-${{ matrix.shard.id }}
+          path: shard-out
+          retention-days: 1
+
+  verify-and-release:
+    name: Verify, Package & Publish Release
+    needs: [prepare, build]
+    if: needs.prepare.outputs.should_build == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout builder repository
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream zwrt-uboot
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.UPSTREAM_REPO }}
+          ref: ${{ needs.prepare.outputs.upstream_sha }}
+          path: upstream-uboot
+          fetch-depth: 1
+
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: downloaded-artifacts
+
+      - name: Run host regression tests & package release assets
+        run: |
+          ./scripts/verify_and_package.sh \
+            --uboot-root upstream-uboot \
+            --artifacts-dir downloaded-artifacts \
+            --release-dir release-out \
+            --upstream-sha "${{ needs.prepare.outputs.upstream_sha }}" \
+            --upstream-short "${{ needs.prepare.outputs.upstream_short }}" \
+            --release-tag "${{ needs.prepare.outputs.release_tag }}" \
+            --manifest downloaded-artifacts/build-metadata/manifest.json
+
+      - name: Upload packaged release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zwrt-uboot-${{ needs.prepare.outputs.release_tag }}
+          path: release-out
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: needs.prepare.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+          UBOOT_VER: ${{ needs.prepare.outputs.uboot_version }}
+          UPSTREAM_SHORT: ${{ needs.prepare.outputs.upstream_short }}
+          IS_CUSTOM: ${{ needs.prepare.outputs.is_custom_filter }}
+        run: |
+          set -euo pipefail
+          RELEASE_TITLE="ZWRT U-Boot ${UBOOT_VER} (g${UPSTREAM_SHORT})"
+          if [[ "${IS_CUSTOM}" == "true" ]]; then
+            RELEASE_TITLE="${RELEASE_TITLE} [Custom]"
+          fi
+
+          mapfile -t ASSETS < <(find release-out -maxdepth 1 -type f ! -name 'RELEASE_NOTES.md' | sort)
+          echo "Publishing ${#ASSETS[@]} assets to release '${RELEASE_TAG}'..."
+
+          if gh release view "${RELEASE_TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release edit "${RELEASE_TAG}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "${RELEASE_TITLE}" \
+              --notes-file release-out/RELEASE_NOTES.md
+            gh release upload "${RELEASE_TAG}" "${ASSETS[@]}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --clobber
+          else
+            EXTRA_FLAGS=()
+            if [[ "${IS_CUSTOM}" == "true" ]]; then
+              EXTRA_FLAGS+=(--prerelease)
+            else
+              EXTRA_FLAGS+=(--latest)
+            fi
+            gh release create "${RELEASE_TAG}" "${ASSETS[@]}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "${RELEASE_TITLE}" \
+              --notes-file release-out/RELEASE_NOTES.md \
+              "${EXTRA_FLAGS[@]}"
+          fi

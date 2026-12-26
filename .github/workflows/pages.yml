@@ -1,0 +1,102 @@
+name: Deploy Pages Portal
+
+# ZWRT U-Boot 下载门户（GitHub Pages）构建与部署：
+#   * 每次 "Build ZWRT U-Boot" 工作流成功结束后自动重建（新 Release 发布后页面立即更新）
+#   * 修改门户脚本 / 本工作流时自动重建（不触发 U-Boot 编译）
+#   * 也可以在 Actions 页面手动触发（workflow_dispatch）
+# 前置条件：仓库 Settings → Pages → Build and deployment → Source 需为 GitHub Actions（首次需人工开启）
+on:
+  workflow_run:
+    workflows: ["Build ZWRT U-Boot"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_pages_site.py"
+      - "scripts/portal_assets/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout builder repository
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream zwrt-uboot
+        uses: actions/checkout@v4
+        with:
+          repository: fxfall/zwrt-uboot
+          ref: main
+          path: upstream-uboot
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          # 首次运行时尝试把仓库 Pages 的 Source 设为 GitHub Actions；若失败请手动到 Settings → Pages 设置
+          enablement: true
+
+      - name: Build portal site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUILD_RUN_ID: ${{ github.event.workflow_run.id || github.run_id }}
+          BUILD_RUN_URL: ${{ github.event.workflow_run.html_url || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
+          BUILD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -euo pipefail
+          python3 scripts/discover_targets.py \
+            --uboot-root upstream-uboot \
+            --shards 1 \
+            --manifest-out /tmp/pages-manifest.json \
+            --matrix-out /tmp/pages-matrix.json
+
+          UPSTREAM_SHA="$(git -C upstream-uboot rev-parse HEAD)"
+          SISTER_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/AutoCompileFirmware_ZTE/"
+
+          python3 scripts/build_pages_site.py \
+            --site-dir site \
+            --manifest /tmp/pages-manifest.json \
+            --builder-repo "${GITHUB_REPOSITORY}" \
+            --upstream-repo fxfall/zwrt-uboot \
+            --upstream-branch main \
+            --upstream-sha "${UPSTREAM_SHA}" \
+            --toolchain-name aarch64--musl--stable-2025.08-1 \
+            --builder-sha "${BUILD_SHA}" \
+            --builder-ref main \
+            --run-id "${BUILD_RUN_ID}" \
+            --run-url "${BUILD_RUN_URL}" \
+            --sister-site-url "${SISTER_URL}"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

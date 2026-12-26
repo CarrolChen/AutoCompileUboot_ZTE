@@ -1,0 +1,83 @@
+# ============================================================
+# ZWRT U-Boot 云编译（sync 工作流）
+# 版本：Beta V1.0
+# 更新日期：2026-12-26
+# 作者：CarrolChen
+# 作用：每 4 小时检查上游 fxfall/zwrt-uboot@main 是否有新推送；
+#       有更新才调用一次 build.yml（自动发现目标 → 分片编译 → 回归验证 → 发布 Release），
+#       没有更新则直接跳过，不占用编译额度。
+# ============================================================
+name: Sync ZWRT U-Boot Source
+
+# 每 4 小时检查一次上游 fxfall/zwrt-uboot 的 main 分支。
+# 有更新才调用 build.yml；没更新就空跑几秒退出。
+on:
+  schedule:
+    # cron 使用 UTC，+8 小时才是北京时间
+    # 0 */4 * * * => 北京时间 00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: zwrt-uboot-sync
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: 第1步 · 检查上游是否有新推送
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.cmp.outputs.changed }}
+      sha: ${{ steps.up.outputs.sha }}
+      short: ${{ steps.up.outputs.short }}
+    steps:
+      - name: Read upstream head
+        id: up
+        run: |
+          set -euo pipefail
+          SHA=$(git ls-remote https://github.com/fxfall/zwrt-uboot.git refs/heads/main | cut -f1)
+          if [ -z "${SHA}" ]; then
+            echo "::error::读不到上游 fxfall/zwrt-uboot@main"
+            exit 1
+          fi
+          SHORT=${SHA:0:7}
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "short=${SHORT}" >> "$GITHUB_OUTPUT"
+          echo "上游最新：${SHA}（${SHORT}）"
+
+      - name: Compare with latest release
+        id: cmp
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UP_SHORT: ${{ steps.up.outputs.short }}
+        run: |
+          set -euo pipefail
+          TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name' 2>/dev/null || true)
+          echo "最新 Release：${TAG:-（暂无）}"
+          if [ -z "${TAG}" ]; then
+            echo "还没有任何 Release，触发一次 U-Boot 编译"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if printf '%s' "${TAG}" | grep -Eq -- "-g${UP_SHORT}(-[A-Za-z0-9._-]+)?$"; then
+            echo "Release 已包含上游最新提交，跳过"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "上游有更新：触发一次 build.yml（自动发现目标 → 分片编译 → 回归验证 → 发布 Release）"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    name: 调用 U-Boot 分片构建并发布
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    uses: ./.github/workflows/build.yml
+    with:
+      upstream_ref: main
+      publish_release: true
+      force_rebuild: false
