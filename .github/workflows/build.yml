@@ -165,7 +165,7 @@ jobs:
               should_release="true"
             fi
           else
-            # Fallback when called from sync with caller event schedule/manual or other event.
+            # Direct workflow_call with unknown event fallback: build unless already released.
             if [[ -z "${existing_tag}" && "${input_publish}" == "true" ]]; then
               should_release="true"
             elif [[ -n "${existing_tag}" ]]; then
@@ -203,7 +203,7 @@ jobs:
 
       - name: Install host build dependencies
         if: steps.upstream.outputs.should_build == 'true'
-        run: ./scripts/setup_deps.sh
+        run: bash scripts/setup_deps.sh
 
       - name: Cache Bootlin ARM64 musl cross-toolchain
         if: steps.upstream.outputs.should_build == 'true'
@@ -214,7 +214,7 @@ jobs:
 
       - name: Setup ARM64 musl cross-toolchain
         if: steps.upstream.outputs.should_build == 'true'
-        run: ./scripts/setup_toolchain.sh
+        run: bash scripts/setup_toolchain.sh
 
       - name: Checkout upstream zwrt-uboot
         if: steps.upstream.outputs.should_build == 'true'
@@ -288,7 +288,7 @@ jobs:
             echo "[seed] Exact seed ccache hit for ${{ steps.upstream.outputs.upstream_short }}; skipping warmup compilation."
           fi
 
-          ./scripts/build_shard.sh \
+          bash scripts/build_shard.sh \
             --uboot-root upstream-uboot \
             --manifest build-metadata/manifest.json \
             --targets "${seed_targets}" \
@@ -331,7 +331,7 @@ jobs:
           key: zwrt-apt-${{ env.APT_CACHE_VERSION }}-${{ runner.os }}-${{ runner.arch }}-${{ needs.prepare.outputs.image_id }}
 
       - name: Install host build dependencies
-        run: ./scripts/setup_deps.sh
+        run: bash scripts/setup_deps.sh
 
       - name: Restore Bootlin ARM64 musl cross-toolchain cache
         uses: actions/cache/restore@v4
@@ -340,7 +340,7 @@ jobs:
           key: zwrt-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ env.TOOLCHAIN_NAME }}
 
       - name: Verify ARM64 musl cross-toolchain
-        run: ./scripts/setup_toolchain.sh
+        run: bash scripts/setup_toolchain.sh
 
       - name: Restore & save shard ccache (seeded from prepare)
         uses: actions/cache@v4
@@ -362,7 +362,7 @@ jobs:
 
       - name: Build U-Boot images & static ARM64 installers
         run: |
-          ./scripts/build_shard.sh \
+          bash scripts/build_shard.sh \
             --uboot-root upstream-uboot \
             --manifest build-metadata/manifest.json \
             --targets "${{ matrix.shard.targets }}" \
@@ -400,7 +400,7 @@ jobs:
 
       - name: Run host regression tests & package release assets
         run: |
-          ./scripts/verify_and_package.sh \
+          bash scripts/verify_and_package.sh \
             --uboot-root upstream-uboot \
             --artifacts-dir downloaded-artifacts \
             --release-dir release-out \
