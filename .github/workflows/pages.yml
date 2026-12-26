@@ -57,9 +57,6 @@ jobs:
       - name: Build portal site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BUILD_RUN_ID: ${{ github.event.workflow_run.id || github.run_id }}
-          BUILD_RUN_URL: ${{ github.event.workflow_run.html_url || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
-          BUILD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           set -euo pipefail
           python3 scripts/discover_targets.py \
@@ -68,22 +65,17 @@ jobs:
             --manifest-out /tmp/pages-manifest.json \
             --matrix-out /tmp/pages-matrix.json
 
-          UPSTREAM_SHA="$(git -C upstream-uboot rev-parse HEAD)"
           SISTER_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/AutoCompileFirmware_ZTE/"
+          PAGES_BASE="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
 
           python3 scripts/build_pages_site.py \
-            --site-dir site \
             --manifest /tmp/pages-manifest.json \
-            --builder-repo "${GITHUB_REPOSITORY}" \
+            --out-dir site \
+            --owner "${GITHUB_REPOSITORY_OWNER}" \
+            --repo "${GITHUB_REPOSITORY#*/}" \
             --upstream-repo fxfall/zwrt-uboot \
-            --upstream-branch main \
-            --upstream-sha "${UPSTREAM_SHA}" \
-            --toolchain-name aarch64--musl--stable-2025.08-1 \
-            --builder-sha "${BUILD_SHA}" \
-            --builder-ref main \
-            --run-id "${BUILD_RUN_ID}" \
-            --run-url "${BUILD_RUN_URL}" \
-            --sister-site-url "${SISTER_URL}"
+            --sister-site "${SISTER_URL}" \
+            --pages-base "${PAGES_BASE}"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
