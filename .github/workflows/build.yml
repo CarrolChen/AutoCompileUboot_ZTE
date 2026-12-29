@@ -1,9 +1,12 @@
 # ============================================================
 # ZWRT U-Boot 云编译（build 工作流）
-# 版本：Beta V1.0
+# 版本：Beta V1.1
 # 更新日期：2026-12-26
 # 作者：CarrolChen
 # 说明：由 sync.yml 在上游有新提交时调用，也可手动 workflow_dispatch。
+# Beta V1.1（2026-12-29）：verify_and_package.sh 在运行上游 test_zwrt_uboot_host.py 前，
+#   自动热修上游 5d PROBE-RO 用例误用未定义变量 dummy 的问题（应写生成镜像 uimg），
+#   修复 Run 10 在 Verify, Package & Publish Release 阶段的 NameError；不改动上游仓库提交。
 #       流程：prepare（检查上游 + 暖缓存）→ build（分片矩阵并发编译）
 #             → verify-and-release（回归测试 + 打包 + 发布 Release）
 #       下载门户由 pages.yml 在构建成功后自动重建部署。
