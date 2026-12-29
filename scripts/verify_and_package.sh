@@ -91,8 +91,29 @@ for board in sg350h g7615v2 g7615; do
   fi
 done
 
+# Upstream host regression test compatibility hotfix:
+# test_zwrt_uboot_host.py section 5d builds a PROBE-RO fixture with
+# `open(f_probe_uimg, "wb").write(dummy)` while the generated image variable is
+# named `uimg`; patch the pinned checkout in place so the full suite can run.
+HOST_TEST_PY="${UBOOT_ROOT}/tools/zwrt_zte/test_zwrt_uboot_host.py"
+if [[ -f "${HOST_TEST_PY}" ]] && grep -Fq 'open(f_probe_uimg, "wb").write(dummy)' "${HOST_TEST_PY}"; then
+  python3 - "${HOST_TEST_PY}" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+old = 'open(f_probe_uimg, "wb").write(dummy)'
+new = 'open(f_probe_uimg, "wb").write(uimg)'
+if text.count(old) != 1:
+    raise SystemExit(f"unexpected occurrence count for upstream test hotfix: {text.count(old)}")
+path.write_text(text.replace(old, new), encoding="utf-8")
+PY
+  echo "[verify] Applied upstream host-test hotfix: PROBE-RO fixture now uses generated uimg."
+fi
+
 echo "[verify] Running upstream host regression test suite (test_zwrt_uboot_host.py)..."
-python3 "${UBOOT_ROOT}/tools/zwrt_zte/test_zwrt_uboot_host.py" "${STAGE_DIR}/test_uimgs/"*.uimg
+python3 "${HOST_TEST_PY}" "${STAGE_DIR}/test_uimgs/"*.uimg
 
 # 3. Populate release directory with direct-download assets + convenient archives
 cp -a "${STAGE_DIR}/uimgs/"*.uimg "${RELEASE_DIR}/"
