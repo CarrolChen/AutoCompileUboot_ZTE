@@ -22,7 +22,7 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p diag
-          gh api --paginate "repos/${REPO}/actions/runs/${RUN_ID}/jobs" > diag/jobs.json
+          curl -sSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/actions/runs/${RUN_ID}/jobs?per_page=100" > diag/jobs.json
           python3 - <<'PY'
           import json
           d=json.load(open('diag/jobs.json'))
@@ -34,11 +34,11 @@ jobs:
           PY
           while IFS=$'\t' read -r jid name status concl url; do
             safe=$(echo "$name" | tr -cd 'A-Za-z0-9._-' | cut -c1-80)
-            gh api "repos/${REPO}/actions/jobs/${jid}/logs" > "diag/job_${jid}_${safe}.log" 2> "diag/job_${jid}_err.txt" || true
+            curl -sSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/actions/jobs/${jid}/logs" -o "diag/job_${jid}_${safe}.log" || true
           done < diag/joblist.txt
           grep -inE 'error|fatal|traceback|exception|failed|not found|No such|exit code' diag/job_*.log > diag/err.txt 2>/dev/null || true
           f=$(grep -l 'Process completed with exit code 1' diag/job_*.log | head -n1 || true)
-          if [ -n "$f" ]; then tail -n 300 "$f" > diag/tail.txt; else ls -S diag/job_*.log | head -n1 | xargs -r tail -n 300 > diag/tail.txt; fi
+          if [ -n "$f" ]; then tail -n 400 "$f" > diag/tail.txt; else ls -S diag/job_*.log | head -n1 | xargs -r tail -n 400 > diag/tail.txt; fi
           wc -c diag/*.log diag/*.txt || true
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
