@@ -1,0 +1,7 @@
+163798513946	第1步 · 检查上游是否有新推送	completed	success	https://github.com/CarrolChen/AutoCompileUboot_ZTE/actions/runs/52908045714/job/163798513946
+163798556387	调用 U-Boot 分片构建并发布 / Check Upstream & Warm Caches	completed	success	https://github.com/CarrolChen/AutoCompileUboot_ZTE/actions/runs/52908045714/job/163798556387
+163798947169	调用 U-Boot 分片构建并发布 / Build shard-1 (19 targets: zx279131,zx279132,zx279133)	completed	success	https://github.com/CarrolChen/AutoCompileUboot_ZTE/actions/runs/52908045714/job/163798947169
+163798947172	调用 U-Boot 分片构建并发布 / Build shard-4 (18 targets: zx279133)	completed	success	https://github.com/CarrolChen/AutoCompileUboot_ZTE/actions/runs/52908045714/job/163798947172
+163798947248	调用 U-Boot 分片构建并发布 / Build shard-2 (19 targets: zx279133)	completed	success	https://github.com/CarrolChen/AutoCompileUboot_ZTE/actions/runs/52908045714/job/163798947248
+163798947287	调用 U-Boot 分片构建并发布 / Build shard-3 (19 targets: zx279133)	completed	success	https://github.com/CarrolChen/AutoCompileUboot_ZTE/actions/runs/52908045714/job/163798947287
+163801438710	调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	completed	failure	https://github.com/CarrolChen/AutoCompileUboot_ZTE/actions/runs/52908045714/job/163801438710
