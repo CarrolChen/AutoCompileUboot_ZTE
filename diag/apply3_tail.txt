@@ -1,0 +1,22 @@
+apply	Download updated files and push branch	﻿2026-12-31T01:58:43.7542860Z ##[group]Run set -euo pipefail
+apply	Download updated files and push branch	2026-12-31T01:58:43.7543276Z ^[[36;1mset -euo pipefail^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:43.7543979Z ^[[36;1mcurl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/LXL3E" -o README.md^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:43.7544608Z ^[[36;1mcurl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/SyLse" -o scripts/hotfix_upstream_host_test.py^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:43.7545270Z ^[[36;1mcurl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/gFKzJ" -o .github/workflows/build.yml^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:43.7545886Z ^[[36;1mcurl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/rl0Uc" -o scripts/verify_and_package.sh^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:43.7546439Z ^[[36;1mchmod +x scripts/hotfix_upstream_host_test.py scripts/verify_and_package.sh^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:43.7546875Z ^[[36;1mgit config user.name github-actions^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:43.7547204Z ^[[36;1mgit config user.email github-actions@github.com^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:43.7547720Z ^[[36;1mgit add README.md scripts/hotfix_upstream_host_test.py scripts/verify_and_package.sh .github/workflows/build.yml^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:43.7548415Z ^[[36;1mgit commit -m "fix(ci): harden upstream host-test hotfix/preflight and add skip_host_tests escape hatch"^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:43.7548894Z ^[[36;1mgit push origin HEAD:refs/heads/ops/uboot-v12-applied^[[0m
+apply	Download updated files and push branch	2026-12-31T01:58:44.1317577Z shell: /usr/bin/bash -e {0}
+apply	Download updated files and push branch	2026-12-31T01:58:44.1317920Z ##[endgroup]
+apply	Download updated files and push branch	2026-12-31T01:58:44.7996280Z [ops/uboot-v12 09581ea] fix(ci): harden upstream host-test hotfix/preflight and add skip_host_tests escape hatch
+apply	Download updated files and push branch	2026-12-31T01:58:44.7997007Z  4 files changed, 180 insertions(+), 28 deletions(-)
+apply	Download updated files and push branch	2026-12-31T01:58:44.7997362Z  create mode 100755 scripts/hotfix_upstream_host_test.py
+apply	Download updated files and push branch	2026-12-31T01:58:44.7997725Z  mode change 100644 => 100755 scripts/verify_and_package.sh
+apply	Download updated files and push branch	2026-12-31T01:58:45.9820604Z To https://github.com/CarrolChen/AutoCompileUboot_ZTE
+apply	Download updated files and push branch	2026-12-31T01:58:45.9821433Z  ! [remote rejected] HEAD -> ops/uboot-v12-applied (refusing to allow a GitHub App to create or update workflow `.github/workflows/build.yml` without `workflows` permission)
+apply	Download updated files and push branch	2026-12-31T01:58:45.9822408Z error: failed to push some refs to 'https://github.com/CarrolChen/AutoCompileUboot_ZTE'
+apply	Download updated files and push branch	2026-12-31T01:58:45.9845329Z ##[error]Process completed with exit code 1.
