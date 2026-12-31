@@ -1,0 +1,21 @@
+name: ops-trigger-sync
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ops-trigger-sync.yml'
+permissions:
+  actions: write
+  contents: read
+jobs:
+  dispatch:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Dispatch Sync ZWRT U-Boot Source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run sync.yml -R CarrolChen/AutoCompileUboot_ZTE --ref main
+          sleep 10
+          gh run list -R CarrolChen/AutoCompileUboot_ZTE --workflow sync.yml --limit 3 --json databaseId,runNumber,status,conclusion,headSha,url,createdAt || true
