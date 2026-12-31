@@ -1,0 +1,27 @@
+apply	Download updated files and push main	﻿2026-12-31T01:55:33.1810856Z ##[group]Run set -uo pipefail
+apply	Download updated files and push main	2026-12-31T01:55:33.1811283Z ^[[36;1mset -uo pipefail^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.1811898Z ^[[36;1mcurl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/LXL3E" -o README.md^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.1812512Z ^[[36;1mcurl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/SyLse" -o scripts/hotfix_upstream_host_test.py^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.1813178Z ^[[36;1mcurl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/gFKzJ" -o .github/workflows/build.yml^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.1813763Z ^[[36;1mcurl -fsSL --connect-timeout 10 --max-time 60 --retry 2 "https://paste.rs/rl0Uc" -o scripts/verify_and_package.sh^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.1814315Z ^[[36;1mchmod +x scripts/hotfix_upstream_host_test.py scripts/verify_and_package.sh^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.1814711Z ^[[36;1mgit config user.name github-actions^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.1815399Z ^[[36;1mgit config user.email github-actions@github.com^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.1815922Z ^[[36;1mgit add README.md scripts/hotfix_upstream_host_test.py scripts/verify_and_package.sh .github/workflows/build.yml^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.1816638Z ^[[36;1mgit commit -m "fix(ci): harden upstream host-test hotfix/preflight and add skip_host_tests escape hatch"^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.1817116Z ^[[36;1mgit push origin HEAD:main^[[0m
+apply	Download updated files and push main	2026-12-31T01:55:33.3770986Z shell: /usr/bin/bash -e {0}
+apply	Download updated files and push main	2026-12-31T01:55:33.3771380Z ##[endgroup]
+apply	Download updated files and push main	2026-12-31T01:55:34.1126199Z [ops/uboot-v12 23429b8] fix(ci): harden upstream host-test hotfix/preflight and add skip_host_tests escape hatch
+apply	Download updated files and push main	2026-12-31T01:55:34.1126986Z  4 files changed, 180 insertions(+), 28 deletions(-)
+apply	Download updated files and push main	2026-12-31T01:55:34.1127571Z  create mode 100755 scripts/hotfix_upstream_host_test.py
+apply	Download updated files and push main	2026-12-31T01:55:34.1127975Z  mode change 100644 => 100755 scripts/verify_and_package.sh
+apply	Download updated files and push main	2026-12-31T01:55:34.5628139Z To https://github.com/CarrolChen/AutoCompileUboot_ZTE
+apply	Download updated files and push main	2026-12-31T01:55:34.5628820Z  ! [rejected]        HEAD -> main (fetch first)
+apply	Download updated files and push main	2026-12-31T01:55:34.5629446Z error: failed to push some refs to 'https://github.com/CarrolChen/AutoCompileUboot_ZTE'
+apply	Download updated files and push main	2026-12-31T01:55:34.5638727Z hint: Updates were rejected because the remote contains work that you do not
+apply	Download updated files and push main	2026-12-31T01:55:34.5639333Z hint: have locally. This is usually caused by another repository pushing to
+apply	Download updated files and push main	2026-12-31T01:55:34.5639869Z hint: the same ref. If you want to integrate the remote changes, use
+apply	Download updated files and push main	2026-12-31T01:55:34.5640368Z hint: 'git pull' before pushing again.
+apply	Download updated files and push main	2026-12-31T01:55:34.5640832Z hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+apply	Download updated files and push main	2026-12-31T01:55:34.5655388Z ##[error]Process completed with exit code 1.
