@@ -1,0 +1,514 @@
+﻿2026-12-31T05:23:44.1200868Z Current runner version: '2.338.2'
+2026-12-31T05:23:44.1229119Z ##[group]Runner Image Provisioner
+2026-12-31T05:23:44.1230315Z Hosted Compute Agent
+2026-12-31T05:23:44.1230952Z Version: 20261111.635
+2026-12-31T05:23:44.1231641Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-31T05:23:44.1232459Z Build Date: 2026-11-11T01:49:01Z
+2026-12-31T05:23:44.1233144Z Worker ID: {a7c11cb1-22e3-4a08-ae97-8b4db7cf16ac}
+2026-12-31T05:23:44.1233939Z Region: eastus2
+2026-12-31T05:23:44.1234714Z Cloud: Azure
+2026-12-31T05:23:44.1235316Z ##[endgroup]
+2026-12-31T05:23:44.1236933Z ##[group]Operating System
+2026-12-31T05:23:44.1237596Z Ubuntu
+2026-12-31T05:23:44.1238203Z 24.04.5
+2026-12-31T05:23:44.1238752Z LTS
+2026-12-31T05:23:44.1239686Z ##[endgroup]
+2026-12-31T05:23:44.1240416Z ##[group]Runner Image
+2026-12-31T05:23:44.1241086Z Image: ubuntu-24.04
+2026-12-31T05:23:44.1241751Z Version: 20261129.29.1
+2026-12-31T05:23:44.1243073Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-31T05:23:44.1245312Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-31T05:23:44.1246336Z ##[endgroup]
+2026-12-31T05:23:44.1247703Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T05:23:44.1249979Z Actions: read
+2026-12-31T05:23:44.1250740Z Contents: write
+2026-12-31T05:23:44.1251340Z Metadata: read
+2026-12-31T05:23:44.1251896Z ##[endgroup]
+2026-12-31T05:23:44.1254695Z Secret source: Actions
+2026-12-31T05:23:44.1255777Z Cache mode: write
+2026-12-31T05:23:44.1256797Z Prepare workflow directory
+2026-12-31T05:23:44.1654950Z Prepare all required actions
+2026-12-31T05:23:44.1727152Z Getting action download info
+2026-12-31T05:23:44.5235412Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T05:23:44.7210305Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-31T05:23:44.9232913Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-31T05:23:45.0209184Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T05:23:45.2547846Z Uses: CarrolChen/AutoCompileUboot_ZTE/.github/workflows/build.yml@refs/heads/main (41eb54faf23a70c2c2dff3be721c1b60900476e9)
+2026-12-31T05:23:45.2552928Z ##[group] Inputs
+2026-12-31T05:23:45.2553511Z   upstream_ref: main
+2026-12-31T05:23:45.2554027Z   boards_filter: 
+2026-12-31T05:23:45.2554684Z   shards: 4
+2026-12-31T05:23:45.2555555Z   publish_release: true
+2026-12-31T05:23:45.2556096Z   force_rebuild: false
+2026-12-31T05:23:45.2556612Z ##[endgroup]
+2026-12-31T05:23:45.2557353Z Complete job name: 调用 U-Boot 分片构建并发布 / Build shard-4 (18 targets: zx279133)
+2026-12-31T05:23:45.3491053Z ##[group]Run actions/checkout@v4
+2026-12-31T05:23:45.3492069Z with:
+2026-12-31T05:23:45.3492674Z   repository: CarrolChen/AutoCompileUboot_ZTE
+2026-12-31T05:23:45.3497619Z   token: ***
+2026-12-31T05:23:45.3498164Z   ssh-strict: true
+2026-12-31T05:23:45.3498719Z   ssh-user: git
+2026-12-31T05:23:45.3499253Z   persist-credentials: true
+2026-12-31T05:23:45.3499826Z   clean: true
+2026-12-31T05:23:45.3500367Z   sparse-checkout-cone-mode: true
+2026-12-31T05:23:45.3500979Z   fetch-depth: 1
+2026-12-31T05:23:45.3501481Z   fetch-tags: false
+2026-12-31T05:23:45.3502011Z   show-progress: true
+2026-12-31T05:23:45.3502535Z   lfs: false
+2026-12-31T05:23:45.3503017Z   submodules: false
+2026-12-31T05:23:45.3503545Z   set-safe-directory: true
+2026-12-31T05:23:45.3504304Z   allow-unsafe-pr-checkout: false
+2026-12-31T05:23:45.3505341Z env:
+2026-12-31T05:23:45.3505888Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:23:45.3506576Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:45.3507588Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:23:45.3508507Z   APT_CACHE_VERSION: v1
+2026-12-31T05:23:45.3509068Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:23:45.3509623Z ##[endgroup]
+2026-12-31T05:23:45.6464117Z Syncing repository: CarrolChen/AutoCompileUboot_ZTE
+2026-12-31T05:23:45.6466924Z ##[group]Getting Git version info
+2026-12-31T05:23:45.6468230Z Working directory is '/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE'
+2026-12-31T05:23:45.6470143Z [command]/usr/bin/git version
+2026-12-31T05:23:45.6471093Z git version 2.56.1
+2026-12-31T05:23:45.6496364Z ##[endgroup]
+2026-12-31T05:23:45.6509230Z Temporarily overriding HOME='/home/runner/work/_temp/c87cc3be-771c-4757-8dd6-d603db48393e' before making global git config changes
+2026-12-31T05:23:45.6513302Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T05:23:45.6516276Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE
+2026-12-31T05:23:45.6571183Z Deleting the contents of '/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE'
+2026-12-31T05:23:45.6578203Z ##[group]Initializing the repository
+2026-12-31T05:23:45.6583165Z [command]/usr/bin/git init /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE
+2026-12-31T05:23:45.6731747Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T05:23:45.6735481Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T05:23:45.6738036Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T05:23:45.6740036Z hint: call:
+2026-12-31T05:23:45.6741095Z hint:
+2026-12-31T05:23:45.6742397Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T05:23:45.6744012Z hint:
+2026-12-31T05:23:45.6745874Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T05:23:45.6748396Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T05:23:45.6750357Z hint:
+2026-12-31T05:23:45.6751394Z hint: 	git branch -m <name>
+2026-12-31T05:23:45.6752567Z hint:
+2026-12-31T05:23:45.6754120Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T05:23:45.6765630Z Initialized empty Git repository in /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/.git/
+2026-12-31T05:23:45.6778266Z [command]/usr/bin/git remote add origin https://github.com/CarrolChen/AutoCompileUboot_ZTE
+2026-12-31T05:23:45.6844791Z ##[endgroup]
+2026-12-31T05:23:45.6848079Z ##[group]Disabling automatic garbage collection
+2026-12-31T05:23:45.6851237Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T05:23:45.6899920Z ##[endgroup]
+2026-12-31T05:23:45.6903085Z ##[group]Setting up auth
+2026-12-31T05:23:45.6905946Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T05:23:45.6952313Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T05:23:45.7452106Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T05:23:45.7508261Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T05:23:45.7761652Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T05:23:45.7810513Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T05:23:45.8054665Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T05:23:45.8113610Z ##[endgroup]
+2026-12-31T05:23:45.8116250Z ##[group]Fetching the repository
+2026-12-31T05:23:45.8127466Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +41eb54faf23a70c2c2dff3be721c1b60900476e9:refs/remotes/origin/main
+2026-12-31T05:23:46.0573817Z From https://github.com/CarrolChen/AutoCompileUboot_ZTE
+2026-12-31T05:23:46.0577247Z  * [new ref]         41eb54faf23a70c2c2dff3be721c1b60900476e9 -> origin/main
+2026-12-31T05:23:46.0584865Z ##[endgroup]
+2026-12-31T05:23:46.0587415Z ##[group]Determining the checkout info
+2026-12-31T05:23:46.0589629Z ##[endgroup]
+2026-12-31T05:23:46.0593293Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T05:23:46.0672954Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T05:23:46.0715424Z ##[group]Checking out the ref
+2026-12-31T05:23:46.0718952Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-31T05:23:46.0812607Z Switched to a new branch 'main'
+2026-12-31T05:23:46.0819811Z branch 'main' set up to track 'origin/main'.
+2026-12-31T05:23:46.0829797Z ##[endgroup]
+2026-12-31T05:23:46.0884457Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T05:23:46.0920490Z 41eb54faf23a70c2c2dff3be721c1b60900476e9
+2026-12-31T05:23:46.1307765Z ##[group]Run actions/download-artifact@v4
+2026-12-31T05:23:46.1309125Z with:
+2026-12-31T05:23:46.1309969Z   name: build-metadata
+2026-12-31T05:23:46.1310959Z   path: build-metadata
+2026-12-31T05:23:46.1311954Z   merge-multiple: false
+2026-12-31T05:23:46.1313083Z   repository: CarrolChen/AutoCompileUboot_ZTE
+2026-12-31T05:23:46.1314543Z   run-id: 52908045714
+2026-12-31T05:23:46.1315468Z env:
+2026-12-31T05:23:46.1316347Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:23:46.1317631Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:46.1319571Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:23:46.1321455Z   APT_CACHE_VERSION: v1
+2026-12-31T05:23:46.1322464Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:23:46.1323487Z ##[endgroup]
+2026-12-31T05:23:46.3044396Z Downloading single artifact
+2026-12-31T05:23:46.3275939Z (node:2567) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T05:23:46.3279080Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T05:23:46.4429278Z Preparing to download the following artifacts:
+2026-12-31T05:23:46.4434615Z - build-metadata (ID: 18306576258, Size: 2828, Expected Digest: sha256:ea57f1f6d477c4951ed3c805f4abeb920b71217627f6e3fbf47582ed0526a10b)
+2026-12-31T05:23:46.5944640Z Redirecting to blob download url: https://productionresultssa6.blob.core.windows.net/actions-results/afa58de9-0201-8bd2-88e7-91954848cf07/workflow-job-run-2329600b-30df-5739-be7c-fefa9de3ae0e/artifacts/949b1501f626f1b04349f41b84a13c0e6dded29384bdaa93d668368140550481.zip
+2026-12-31T05:23:46.5950467Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/build-metadata
+2026-12-31T05:23:46.6213038Z (node:2567) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-31T05:23:46.6283714Z SHA256 digest of downloaded artifact is ea57f1f6d477c4951ed3c805f4abeb920b71217627f6e3fbf47582ed0526a10b
+2026-12-31T05:23:46.6287003Z Artifact download completed successfully.
+2026-12-31T05:23:46.6288952Z Total of 1 artifact(s) downloaded
+2026-12-31T05:23:46.6290273Z Download artifact has finished successfully
+2026-12-31T05:23:46.6561133Z ##[group]Run actions/cache/restore@v4
+2026-12-31T05:23:46.6562349Z with:
+2026-12-31T05:23:46.6563230Z   path: ~/.cache/apt-debs
+2026-12-31T05:23:46.6564567Z   key: zwrt-apt-v1-Linux-X64-ubuntu24-20261129.29.1
+2026-12-31T05:23:46.6565940Z   enableCrossOsArchive: false
+2026-12-31T05:23:46.6567047Z   fail-on-cache-miss: false
+2026-12-31T05:23:46.6568078Z   lookup-only: false
+2026-12-31T05:23:46.6569002Z env:
+2026-12-31T05:23:46.6569877Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:23:46.6571124Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:46.6572985Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:23:46.6574886Z   APT_CACHE_VERSION: v1
+2026-12-31T05:23:46.6576188Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:23:46.6577207Z ##[endgroup]
+2026-12-31T05:23:46.7719189Z (node:2580) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T05:23:46.7722972Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T05:23:46.8539646Z Cache hit for: zwrt-apt-v1-Linux-X64-ubuntu24-20261129.29.1
+2026-12-31T05:23:46.8653546Z (node:2580) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T05:23:47.1093448Z Received 6238564 of 6238564 (100.0%), 30.4 MBs/sec
+2026-12-31T05:23:47.1096978Z Cache Size: ~6 MB (6238564 B)
+2026-12-31T05:23:47.1129072Z [command]/usr/bin/tar -xf /home/runner/work/_temp/d2556c21-2689-4b00-971f-0a66b4902256/cache.tzst -P -C /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE --use-compress-program unzstd
+2026-12-31T05:23:47.1322025Z Cache restored successfully
+2026-12-31T05:23:47.1501215Z Cache restored from key: zwrt-apt-v1-Linux-X64-ubuntu24-20261129.29.1
+2026-12-31T05:23:47.1714823Z ##[group]Run bash scripts/setup_deps.sh
+2026-12-31T05:23:47.1716305Z [36;1mbash scripts/setup_deps.sh[0m
+2026-12-31T05:23:47.1767794Z shell: /usr/bin/bash -e {0}
+2026-12-31T05:23:47.1768910Z env:
+2026-12-31T05:23:47.1769844Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:23:47.1771171Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:47.1773096Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:23:47.1775339Z   APT_CACHE_VERSION: v1
+2026-12-31T05:23:47.1776376Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:23:47.1777417Z ##[endgroup]
+2026-12-31T05:23:47.1914871Z [deps] Restoring 7 cached .deb packages via dpkg (no apt-get update)...
+2026-12-31T05:23:49.0417249Z [deps] Installed host dependencies from cache.
+2026-12-31T05:23:49.0491264Z ##[group]Run actions/cache/restore@v4
+2026-12-31T05:23:49.0491637Z with:
+2026-12-31T05:23:49.0491870Z   path: ~/.zwrt-toolchain
+2026-12-31T05:23:49.0492240Z   key: zwrt-toolchain-Linux-X64-aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:49.0492643Z   enableCrossOsArchive: false
+2026-12-31T05:23:49.0492929Z   fail-on-cache-miss: false
+2026-12-31T05:23:49.0493199Z   lookup-only: false
+2026-12-31T05:23:49.0493429Z env:
+2026-12-31T05:23:49.0493648Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:23:49.0493978Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:49.0494875Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:23:49.0495350Z   APT_CACHE_VERSION: v1
+2026-12-31T05:23:49.0495603Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:23:49.0495876Z ##[endgroup]
+2026-12-31T05:23:49.1586356Z (node:2677) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T05:23:49.1587493Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T05:23:49.2354952Z Cache hit for: zwrt-toolchain-Linux-X64-aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:49.2475730Z (node:2677) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T05:23:49.8266580Z Received 115114832 of 115114832 (100.0%), 197.8 MBs/sec
+2026-12-31T05:23:49.8267465Z Cache Size: ~110 MB (115114832 B)
+2026-12-31T05:23:49.8295729Z [command]/usr/bin/tar -xf /home/runner/work/_temp/21dc63f6-8162-4048-b090-223818f0dc68/cache.tzst -P -C /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE --use-compress-program unzstd
+2026-12-31T05:23:50.5442865Z Cache restored successfully
+2026-12-31T05:23:50.5584620Z Cache restored from key: zwrt-toolchain-Linux-X64-aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:50.5851096Z ##[group]Run bash scripts/setup_toolchain.sh
+2026-12-31T05:23:50.5851734Z [36;1mbash scripts/setup_toolchain.sh[0m
+2026-12-31T05:23:50.5895354Z shell: /usr/bin/bash -e {0}
+2026-12-31T05:23:50.5895651Z env:
+2026-12-31T05:23:50.5895896Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:23:50.5896266Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:50.5896813Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:23:50.5897279Z   APT_CACHE_VERSION: v1
+2026-12-31T05:23:50.5897543Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:23:50.5897802Z ##[endgroup]
+2026-12-31T05:23:50.5975466Z [toolchain] Cache hit: /home/runner/.zwrt-toolchain
+2026-12-31T05:23:50.5992908Z aarch64-buildroot-linux-musl-gcc.br_real (Buildroot 2021.11-18033-g83947c7bb6) 14.3.0
+2026-12-31T05:23:50.6059210Z ##[group]Run actions/cache@v4
+2026-12-31T05:23:50.6059531Z with:
+2026-12-31T05:23:50.6059763Z   path: ~/.cache/ccache
+2026-12-31T05:23:50.6060326Z   key: zwrt-ccache-v1-aarch64--musl--stable-2025.08-1-X64-nproc4-shard4-d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:23:50.6061783Z   restore-keys: zwrt-ccache-v1-aarch64--musl--stable-2025.08-1-X64-nproc4-seed-d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+zwrt-ccache-v1-aarch64--musl--stable-2025.08-1-X64-nproc4-shard4-
+zwrt-ccache-v1-aarch64--musl--stable-2025.08-1-X64-nproc4-seed-
+
+2026-12-31T05:23:50.6062964Z   enableCrossOsArchive: false
+2026-12-31T05:23:50.6063267Z   fail-on-cache-miss: false
+2026-12-31T05:23:50.6063532Z   lookup-only: false
+2026-12-31T05:23:50.6063782Z   save-always: false
+2026-12-31T05:23:50.6064013Z env:
+2026-12-31T05:23:50.6064807Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:23:50.6065199Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:50.6065729Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:23:50.6066187Z   APT_CACHE_VERSION: v1
+2026-12-31T05:23:50.6066455Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:23:50.6066712Z ##[endgroup]
+2026-12-31T05:23:50.7193318Z (node:2699) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T05:23:50.7194539Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T05:23:50.7960373Z Cache hit for restore-key: zwrt-ccache-v1-aarch64--musl--stable-2025.08-1-X64-nproc4-seed-d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:23:50.8072417Z (node:2699) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T05:23:50.9212522Z Received 770881 of 770881 (100.0%), 10.4 MBs/sec
+2026-12-31T05:23:50.9213196Z Cache Size: ~1 MB (770881 B)
+2026-12-31T05:23:50.9241522Z [command]/usr/bin/tar -xf /home/runner/work/_temp/7dd091d8-29fb-48a9-8589-44331f94f5f3/cache.tzst -P -C /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE --use-compress-program unzstd
+2026-12-31T05:23:50.9595726Z Cache restored successfully
+2026-12-31T05:23:50.9672128Z Cache restored from key: zwrt-ccache-v1-aarch64--musl--stable-2025.08-1-X64-nproc4-seed-d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:23:50.9819632Z ##[group]Run actions/checkout@v4
+2026-12-31T05:23:50.9819946Z with:
+2026-12-31T05:23:50.9820185Z   repository: fxfall/zwrt-uboot
+2026-12-31T05:23:50.9820499Z   ref: d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:23:50.9820838Z   path: upstream-uboot
+2026-12-31T05:23:50.9821091Z   fetch-depth: 1
+2026-12-31T05:23:50.9823680Z   token: ***
+2026-12-31T05:23:50.9823919Z   ssh-strict: true
+2026-12-31T05:23:50.9824323Z   ssh-user: git
+2026-12-31T05:23:50.9824574Z   persist-credentials: true
+2026-12-31T05:23:50.9824835Z   clean: true
+2026-12-31T05:23:50.9825083Z   sparse-checkout-cone-mode: true
+2026-12-31T05:23:50.9825379Z   fetch-tags: false
+2026-12-31T05:23:50.9825616Z   show-progress: true
+2026-12-31T05:23:50.9825860Z   lfs: false
+2026-12-31T05:23:50.9826086Z   submodules: false
+2026-12-31T05:23:50.9826326Z   set-safe-directory: true
+2026-12-31T05:23:50.9826803Z   allow-unsafe-pr-checkout: false
+2026-12-31T05:23:50.9827085Z env:
+2026-12-31T05:23:50.9827341Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:23:50.9827674Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:50.9828165Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:23:50.9828629Z   APT_CACHE_VERSION: v1
+2026-12-31T05:23:50.9828881Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:23:50.9829144Z ##[endgroup]
+2026-12-31T05:23:51.0710576Z Syncing repository: fxfall/zwrt-uboot
+2026-12-31T05:23:51.0711599Z ##[group]Getting Git version info
+2026-12-31T05:23:51.0712616Z Working directory is '/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot'
+2026-12-31T05:23:51.0769371Z [command]/usr/bin/git version
+2026-12-31T05:23:51.0818310Z git version 2.56.1
+2026-12-31T05:23:51.0839952Z ##[endgroup]
+2026-12-31T05:23:51.0854940Z Temporarily overriding HOME='/home/runner/work/_temp/ab2e24b2-75f5-4460-b89e-7de1fe462a92' before making global git config changes
+2026-12-31T05:23:51.0856520Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T05:23:51.0862639Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot
+2026-12-31T05:23:51.0901778Z ##[group]Initializing the repository
+2026-12-31T05:23:51.0907217Z [command]/usr/bin/git init /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot
+2026-12-31T05:23:51.0954657Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T05:23:51.0955869Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T05:23:51.0957022Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T05:23:51.0957967Z hint: call:
+2026-12-31T05:23:51.0958426Z hint:
+2026-12-31T05:23:51.0958850Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T05:23:51.0959347Z hint:
+2026-12-31T05:23:51.0960005Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T05:23:51.0961157Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T05:23:51.0962178Z hint:
+2026-12-31T05:23:51.0962564Z hint: 	git branch -m <name>
+2026-12-31T05:23:51.0962950Z hint:
+2026-12-31T05:23:51.0963459Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T05:23:51.0964762Z Initialized empty Git repository in /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot/.git/
+2026-12-31T05:23:51.0969675Z [command]/usr/bin/git remote add origin https://github.com/fxfall/zwrt-uboot
+2026-12-31T05:23:51.1009695Z ##[endgroup]
+2026-12-31T05:23:51.1010413Z ##[group]Disabling automatic garbage collection
+2026-12-31T05:23:51.1014636Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T05:23:51.1050218Z ##[endgroup]
+2026-12-31T05:23:51.1050847Z ##[group]Setting up auth
+2026-12-31T05:23:51.1059159Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T05:23:51.1095364Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T05:23:51.1391945Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T05:23:51.1447848Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T05:23:51.1718399Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T05:23:51.1771425Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T05:23:51.2041562Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T05:23:51.2091325Z ##[endgroup]
+2026-12-31T05:23:51.2091818Z ##[group]Fetching the repository
+2026-12-31T05:23:51.2101391Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:23:53.3595705Z From https://github.com/fxfall/zwrt-uboot
+2026-12-31T05:23:53.3596232Z  * branch              d0bce4ed99615b2a0748ec9d6c312cd938f62b72 -> FETCH_HEAD
+2026-12-31T05:23:53.3607209Z ##[endgroup]
+2026-12-31T05:23:53.3608101Z ##[group]Determining the checkout info
+2026-12-31T05:23:53.3609273Z ##[endgroup]
+2026-12-31T05:23:53.3614814Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T05:23:53.3672300Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T05:23:53.3716193Z ##[group]Checking out the ref
+2026-12-31T05:23:53.3720766Z [command]/usr/bin/git checkout --progress --force d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:23:54.4184726Z Updating files:  45% (17528/38509)
+2026-12-31T05:23:54.4462454Z Updating files:  46% (17715/38509)
+2026-12-31T05:23:54.4640365Z Updating files:  47% (18100/38509)
+2026-12-31T05:23:54.4818238Z Updating files:  48% (18485/38509)
+2026-12-31T05:23:54.4995020Z Updating files:  49% (18870/38509)
+2026-12-31T05:23:54.5176428Z Updating files:  50% (19255/38509)
+2026-12-31T05:23:54.5352205Z Updating files:  51% (19640/38509)
+2026-12-31T05:23:54.5530203Z Updating files:  52% (20025/38509)
+2026-12-31T05:23:54.5702796Z Updating files:  53% (20410/38509)
+2026-12-31T05:23:54.5891789Z Updating files:  54% (20795/38509)
+2026-12-31T05:23:54.6073683Z Updating files:  55% (21180/38509)
+2026-12-31T05:23:54.6270849Z Updating files:  56% (21566/38509)
+2026-12-31T05:23:54.6463061Z Updating files:  57% (21951/38509)
+2026-12-31T05:23:54.6646355Z Updating files:  58% (22336/38509)
+2026-12-31T05:23:54.6820658Z Updating files:  59% (22721/38509)
+2026-12-31T05:23:54.7005382Z Updating files:  60% (23106/38509)
+2026-12-31T05:23:54.7191751Z Updating files:  61% (23491/38509)
+2026-12-31T05:23:54.7371934Z Updating files:  62% (23876/38509)
+2026-12-31T05:23:54.7583748Z Updating files:  63% (24261/38509)
+2026-12-31T05:23:54.7788936Z Updating files:  64% (24646/38509)
+2026-12-31T05:23:54.7971140Z Updating files:  65% (25031/38509)
+2026-12-31T05:23:54.8174564Z Updating files:  66% (25416/38509)
+2026-12-31T05:23:54.8365100Z Updating files:  67% (25802/38509)
+2026-12-31T05:23:54.8574960Z Updating files:  68% (26187/38509)
+2026-12-31T05:23:54.8802100Z Updating files:  69% (26572/38509)
+2026-12-31T05:23:54.9034651Z Updating files:  70% (26957/38509)
+2026-12-31T05:23:54.9279593Z Updating files:  71% (27342/38509)
+2026-12-31T05:23:54.9496835Z Updating files:  72% (27727/38509)
+2026-12-31T05:23:54.9699862Z Updating files:  73% (28112/38509)
+2026-12-31T05:23:54.9899926Z Updating files:  74% (28497/38509)
+2026-12-31T05:23:55.0127537Z Updating files:  75% (28882/38509)
+2026-12-31T05:23:55.0363633Z Updating files:  76% (29267/38509)
+2026-12-31T05:23:55.0632200Z Updating files:  77% (29652/38509)
+2026-12-31T05:23:55.0906858Z Updating files:  78% (30038/38509)
+2026-12-31T05:23:55.1153189Z Updating files:  79% (30423/38509)
+2026-12-31T05:23:55.1399927Z Updating files:  80% (30808/38509)
+2026-12-31T05:23:55.1606879Z Updating files:  81% (31193/38509)
+2026-12-31T05:23:55.1789276Z Updating files:  82% (31578/38509)
+2026-12-31T05:23:55.2040192Z Updating files:  83% (31963/38509)
+2026-12-31T05:23:55.2223889Z Updating files:  84% (32348/38509)
+2026-12-31T05:23:55.2407011Z Updating files:  85% (32733/38509)
+2026-12-31T05:23:55.2645233Z Updating files:  86% (33118/38509)
+2026-12-31T05:23:55.2888711Z Updating files:  87% (33503/38509)
+2026-12-31T05:23:55.3152471Z Updating files:  88% (33888/38509)
+2026-12-31T05:23:55.3393173Z Updating files:  89% (34274/38509)
+2026-12-31T05:23:55.3718217Z Updating files:  90% (34659/38509)
+2026-12-31T05:23:55.4036813Z Updating files:  91% (35044/38509)
+2026-12-31T05:23:55.4079645Z Updating files:  91% (35395/38509)
+2026-12-31T05:23:55.4422668Z Updating files:  92% (35429/38509)
+2026-12-31T05:23:55.4611450Z Updating files:  93% (35814/38509)
+2026-12-31T05:23:55.5141084Z Updating files:  94% (36199/38509)
+2026-12-31T05:23:55.5589362Z Updating files:  95% (36584/38509)
+2026-12-31T05:23:55.5811784Z Updating files:  96% (36969/38509)
+2026-12-31T05:23:55.6029644Z Updating files:  97% (37354/38509)
+2026-12-31T05:23:55.6161073Z Updating files:  98% (37739/38509)
+2026-12-31T05:23:55.6451152Z Updating files:  99% (38124/38509)
+2026-12-31T05:23:55.6451823Z Updating files: 100% (38509/38509)
+2026-12-31T05:23:55.6452237Z Updating files: 100% (38509/38509), done.
+2026-12-31T05:23:55.6789170Z Note: switching to 'd0bce4ed99615b2a0748ec9d6c312cd938f62b72'.
+2026-12-31T05:23:55.6789682Z 
+2026-12-31T05:23:55.6790021Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-31T05:23:55.6801130Z changes and commit them, and you can discard any commits you make in this
+2026-12-31T05:23:55.6802133Z state without impacting any branches by switching back to a branch.
+2026-12-31T05:23:55.6802651Z 
+2026-12-31T05:23:55.6802884Z If you want to create a new branch to retain commits you create, you may
+2026-12-31T05:23:55.6803439Z do so (now or later) by using -c with the switch command. Example:
+2026-12-31T05:23:55.6803739Z 
+2026-12-31T05:23:55.6803873Z   git switch -c <new-branch-name>
+2026-12-31T05:23:55.6804080Z 
+2026-12-31T05:23:55.6804423Z Or undo this operation with:
+2026-12-31T05:23:55.6804619Z 
+2026-12-31T05:23:55.6804736Z   git switch -
+2026-12-31T05:23:55.6804887Z 
+2026-12-31T05:23:55.6805136Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-31T05:23:55.6805487Z 
+2026-12-31T05:23:55.6805921Z HEAD is now at d0bce4ed chore(zx27913x,tools): expand 256K headroom across toolchains via DTS NAND gating and single-partition LTO
+2026-12-31T05:23:55.6848714Z ##[endgroup]
+2026-12-31T05:23:55.6901380Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T05:23:55.6937167Z d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:23:55.7100130Z ##[group]Run bash scripts/build_shard.sh \
+2026-12-31T05:23:55.7100848Z [36;1mbash scripts/build_shard.sh \[0m
+2026-12-31T05:23:55.7101474Z [36;1m  --uboot-root upstream-uboot \[0m
+2026-12-31T05:23:55.7102186Z [36;1m  --manifest build-metadata/manifest.json \[0m
+2026-12-31T05:23:55.7104551Z [36;1m  --targets "fxm6000_probe g100s_17n3_probe g7606v6_probe g7611v2_probe g7615av5_probe g7615v2_probe g7715v5_probe g7716v6_probe hx5_9salite_probe sg350h_probe sg651h_probe sg659hz_probe sk_d840l_probe sk_d840n_probe sk_d841n_probe sk_d847n_probe sk_d849l_probe zx279133_probe" \[0m
+2026-12-31T05:23:55.7106572Z [36;1m  --out-dir shard-out \[0m
+2026-12-31T05:23:55.7107132Z [36;1m  --shard-id "4"[0m
+2026-12-31T05:23:55.7169265Z shell: /usr/bin/bash -e {0}
+2026-12-31T05:23:55.7169584Z env:
+2026-12-31T05:23:55.7169831Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:23:55.7170207Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:23:55.7170968Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:23:55.7171862Z   APT_CACHE_VERSION: v1
+2026-12-31T05:23:55.7172287Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:23:55.7172567Z ##[endgroup]
+2026-12-31T05:23:55.8345557Z [build] Shard 4 | U-Boot 2026.10 | rev gd0bce4e | jobs=4 | SOURCE_DATE_EPOCH=1798681918
+2026-12-31T05:23:55.8398602Z [build] Cross CC: /tmp/zwrt-ccache-bin/aarch64-buildroot-linux-musl-gcc -> aarch64-buildroot-linux-musl-gcc.br_real (Buildroot 2021.11-18033-g83947c7bb6) 14.3.0
+2026-12-31T05:24:18.6764647Z   [OK] fxm6000-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg   232264 B (headroom 29880 B) | 23s
+2026-12-31T05:24:39.0075918Z   [OK] g100s_17n3-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg 228000 B (headroom 34144 B) | 21s
+2026-12-31T05:24:59.5048863Z   [OK] g7606v6-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg   229376 B (headroom 32768 B) | 20s
+2026-12-31T05:25:19.1836487Z   [OK] g7611v2-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg   210032 B (headroom 52112 B) | 20s
+2026-12-31T05:25:38.3023863Z   [OK] g7615av5-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg  229824 B (headroom 32320 B) | 19s
+2026-12-31T05:25:58.7390427Z   [OK] g7615v2-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg   229288 B (headroom 32856 B) | 20s
+2026-12-31T05:26:19.1555527Z   [OK] g7715v5-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg   229664 B (headroom 32480 B) | 21s
+2026-12-31T05:26:39.4654939Z   [OK] g7716v6-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg   230000 B (headroom 32144 B) | 20s
+2026-12-31T05:26:59.6624595Z   [OK] hx5_9salite-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg 226368 B (headroom 35776 B) | 20s
+2026-12-31T05:27:19.9428135Z   [OK] sg350h-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg    226208 B (headroom 35936 B) | 20s
+2026-12-31T05:27:40.1933925Z   [OK] sg651h-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg    226336 B (headroom 35808 B) | 21s
+2026-12-31T05:28:00.3929608Z   [OK] sg659hz-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg   226520 B (headroom 35624 B) | 20s
+2026-12-31T05:28:20.6779222Z   [OK] sk_d840l-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg  226472 B (headroom 35672 B) | 20s
+2026-12-31T05:28:40.8422074Z   [OK] sk_d840n-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg  226376 B (headroom 35768 B) | 20s
+2026-12-31T05:29:01.0556785Z   [OK] sk_d841n-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg  226416 B (headroom 35728 B) | 21s
+2026-12-31T05:29:21.2257577Z   [OK] sk_d847n-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg  226448 B (headroom 35696 B) | 20s
+2026-12-31T05:29:41.0141388Z   [OK] sk_d849l-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg  212824 B (headroom 49320 B) | 20s
+2026-12-31T05:30:01.3844538Z   [OK] zx279133-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg  231648 B (headroom 30496 B) | 20s
+2026-12-31T05:30:01.4084970Z === ccache statistics (Shard 4) ===
+2026-12-31T05:30:01.4138296Z Cacheable calls:   2664 / 7919 (33.64%)
+2026-12-31T05:30:01.4138947Z   Hits:            2664 / 2664 (100.0%)
+2026-12-31T05:30:01.4139514Z     Direct:        1423 / 2664 (53.42%)
+2026-12-31T05:30:01.4140558Z     Preprocessed:  1241 / 2664 (46.58%)
+2026-12-31T05:30:01.4141121Z   Misses:             0 / 2664 ( 0.00%)
+2026-12-31T05:30:01.4141738Z Uncacheable calls: 5255 / 7919 (66.36%)
+2026-12-31T05:30:01.4142279Z Local storage:
+2026-12-31T05:30:01.4142769Z   Cache size (GB):  0.0 /  1.0 ( 0.23%)
+2026-12-31T05:30:01.4143238Z   Hits:            2664 / 2664 (100.0%)
+2026-12-31T05:30:01.4143676Z   Misses:             0 / 2664 ( 0.00%)
+2026-12-31T05:30:01.4551105Z ##[group]Run actions/upload-artifact@v4
+2026-12-31T05:30:01.4551462Z with:
+2026-12-31T05:30:01.4551679Z   name: shard-out-4
+2026-12-31T05:30:01.4551922Z   path: shard-out
+2026-12-31T05:30:01.4552163Z   retention-days: 1
+2026-12-31T05:30:01.4552402Z   if-no-files-found: warn
+2026-12-31T05:30:01.4552667Z   compression-level: 6
+2026-12-31T05:30:01.4552918Z   overwrite: false
+2026-12-31T05:30:01.4553167Z   include-hidden-files: false
+2026-12-31T05:30:01.4553443Z env:
+2026-12-31T05:30:01.4553677Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:30:01.4554033Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:30:01.4554733Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:30:01.4555213Z   APT_CACHE_VERSION: v1
+2026-12-31T05:30:01.4555474Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:30:01.4555740Z ##[endgroup]
+2026-12-31T05:30:01.6288288Z (node:104743) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T05:30:01.6289713Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T05:30:01.6468078Z With the provided path, there will be 37 files uploaded
+2026-12-31T05:30:01.6469322Z Artifact name is valid!
+2026-12-31T05:30:01.6469934Z Root directory input is valid!
+2026-12-31T05:30:01.8470021Z Beginning upload of artifact content to blob storage
+2026-12-31T05:30:02.1041950Z (node:104743) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T05:30:02.1730198Z Uploaded bytes 2820240
+2026-12-31T05:30:02.1885673Z Finished uploading artifact content to blob storage!
+2026-12-31T05:30:02.1887501Z SHA256 digest of uploaded artifact zip is 144069a2734a63e4dc473b6a9ea7a482ff4e633e2d77899be14df0021e45be5d
+2026-12-31T05:30:02.1888983Z Finalizing artifact upload
+2026-12-31T05:30:02.4983701Z Artifact shard-out-4.zip successfully finalized. Artifact ID 18306504497
+2026-12-31T05:30:02.4985755Z Artifact shard-out-4 has been successfully uploaded! Final size is 2820240 bytes. Artifact ID is 18306504497
+2026-12-31T05:30:02.4992897Z Artifact download URL: https://github.com/CarrolChen/AutoCompileUboot_ZTE/actions/runs/52908045714/artifacts/18306504497
+2026-12-31T05:30:02.5301148Z Post job cleanup.
+2026-12-31T05:30:02.6207681Z [command]/usr/bin/git version
+2026-12-31T05:30:02.6256500Z git version 2.56.1
+2026-12-31T05:30:02.6333171Z Temporarily overriding HOME='/home/runner/work/_temp/49e2c790-55a4-45fe-8a95-8bdaa0207ffd' before making global git config changes
+2026-12-31T05:30:02.6334832Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T05:30:02.6340103Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot
+2026-12-31T05:30:02.6394711Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T05:30:02.6441249Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T05:30:02.6816248Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T05:30:02.6847173Z http.https://github.com/.extraheader
+2026-12-31T05:30:02.6860493Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T05:30:02.6917256Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T05:30:02.7277772Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T05:30:02.7347751Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T05:30:02.7815059Z Post job cleanup.
+2026-12-31T05:30:02.9011780Z (node:104852) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T05:30:02.9013150Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T05:30:02.9200988Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T05:30:03.0317644Z (node:104852) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T05:30:03.0819943Z Sent 779837 of 779837 (100.0%), 12.6 MBs/sec
+2026-12-31T05:30:03.1551438Z Cache saved with key: zwrt-ccache-v1-aarch64--musl--stable-2025.08-1-X64-nproc4-shard4-d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:30:03.1698817Z Post job cleanup.
+2026-12-31T05:30:03.2614712Z [command]/usr/bin/git version
+2026-12-31T05:30:03.2666872Z git version 2.56.1
+2026-12-31T05:30:03.2713350Z Temporarily overriding HOME='/home/runner/work/_temp/bdda3c46-9e05-406a-ab64-42e57bcc299d' before making global git config changes
+2026-12-31T05:30:03.2715076Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T05:30:03.2720127Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE
+2026-12-31T05:30:03.2764705Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T05:30:03.2806703Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T05:30:03.3115513Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T05:30:03.3142519Z http.https://github.com/.extraheader
+2026-12-31T05:30:03.3157389Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T05:30:03.3217326Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T05:30:03.3488880Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T05:30:03.3582890Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T05:30:03.4038338Z Cleaning up orphan processes
+2026-12-31T05:30:03.4394612Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache@v4, actions/checkout@v4, actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,73 @@
+﻿2026-12-31T05:22:38.7633743Z Current runner version: '2.338.2'
+2026-12-31T05:22:38.7652071Z ##[group]Runner Image Provisioner
+2026-12-31T05:22:38.7652730Z Hosted Compute Agent
+2026-12-31T05:22:38.7653102Z Version: 20261111.635
+2026-12-31T05:22:38.7653556Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-31T05:22:38.7654050Z Build Date: 2026-11-11T01:49:01Z
+2026-12-31T05:22:38.7654460Z Worker ID: {bbcfbc57-27f2-4093-9396-145531535b7b}
+2026-12-31T05:22:38.7654938Z Region: westus3
+2026-12-31T05:22:38.7655316Z Cloud: Azure
+2026-12-31T05:22:38.7655737Z ##[endgroup]
+2026-12-31T05:22:38.7656793Z ##[group]Operating System
+2026-12-31T05:22:38.7657171Z Ubuntu
+2026-12-31T05:22:38.7657553Z 24.04.5
+2026-12-31T05:22:38.7657880Z LTS
+2026-12-31T05:22:38.7658231Z ##[endgroup]
+2026-12-31T05:22:38.7658713Z ##[group]Runner Image
+2026-12-31T05:22:38.7659092Z Image: ubuntu-24.04
+2026-12-31T05:22:38.7659479Z Version: 20261129.29.1
+2026-12-31T05:22:38.7660274Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-31T05:22:38.7661190Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-31T05:22:38.7661759Z ##[endgroup]
+2026-12-31T05:22:38.7662495Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T05:22:38.7663759Z Actions: read
+2026-12-31T05:22:38.7664193Z Contents: write
+2026-12-31T05:22:38.7664551Z Metadata: read
+2026-12-31T05:22:38.7664888Z ##[endgroup]
+2026-12-31T05:22:38.7666372Z Secret source: Actions
+2026-12-31T05:22:38.7666967Z Cache mode: write
+2026-12-31T05:22:38.7667459Z Prepare workflow directory
+2026-12-31T05:22:38.7871740Z Prepare all required actions
+2026-12-31T05:22:38.7943698Z Complete job name: 第1步 · 检查上游是否有新推送
+2026-12-31T05:22:38.8595730Z ##[group]Run set -euo pipefail
+2026-12-31T05:22:38.8596323Z [36;1mset -euo pipefail[0m
+2026-12-31T05:22:38.8597079Z [36;1mSHA=$(git ls-remote https://github.com/fxfall/zwrt-uboot.git refs/heads/main | cut -f1)[0m
+2026-12-31T05:22:38.8597669Z [36;1mif [ -z "${SHA}" ]; then[0m
+2026-12-31T05:22:38.8598240Z [36;1m  echo "::error::读不到上游 fxfall/zwrt-uboot@main"[0m
+2026-12-31T05:22:38.8598674Z [36;1m  exit 1[0m
+2026-12-31T05:22:38.8598997Z [36;1mfi[0m
+2026-12-31T05:22:38.8599382Z [36;1mSHORT=${SHA:0:7}[0m
+2026-12-31T05:22:38.8599773Z [36;1mecho "sha=${SHA}" >> "$GITHUB_OUTPUT"[0m
+2026-12-31T05:22:38.8600275Z [36;1mecho "short=${SHORT}" >> "$GITHUB_OUTPUT"[0m
+2026-12-31T05:22:38.8600726Z [36;1mecho "上游最新：${SHA}（${SHORT}）"[0m
+2026-12-31T05:22:38.9281229Z shell: /usr/bin/bash -e {0}
+2026-12-31T05:22:38.9282184Z ##[endgroup]
+2026-12-31T05:22:39.2942341Z 上游最新：d0bce4ed99615b2a0748ec9d6c312cd938f62b72（d0bce4e）
+2026-12-31T05:22:39.3108061Z ##[group]Run set -euo pipefail
+2026-12-31T05:22:39.3108411Z [36;1mset -euo pipefail[0m
+2026-12-31T05:22:39.3108900Z [36;1mTAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name' 2>/dev/null || true)[0m
+2026-12-31T05:22:39.3109443Z [36;1mecho "最新 Release：${TAG:-（暂无）}"[0m
+2026-12-31T05:22:39.3109771Z [36;1mif [ -z "${TAG}" ]; then[0m
+2026-12-31T05:22:39.3110116Z [36;1m  echo "还没有任何 Release，触发一次 U-Boot 编译"[0m
+2026-12-31T05:22:39.3110484Z [36;1m  echo "changed=true" >> "$GITHUB_OUTPUT"[0m
+2026-12-31T05:22:39.3110823Z [36;1m  exit 0[0m
+2026-12-31T05:22:39.3111071Z [36;1mfi[0m
+2026-12-31T05:22:39.3111435Z [36;1mif printf '%s' "${TAG}" | grep -Eq -- "-g${UP_SHORT}(-[A-Za-z0-9._-]+)?$"; then[0m
+2026-12-31T05:22:39.3111872Z [36;1m  echo "Release 已包含上游最新提交，跳过"[0m
+2026-12-31T05:22:39.3112215Z [36;1m  echo "changed=false" >> "$GITHUB_OUTPUT"[0m
+2026-12-31T05:22:39.3112559Z [36;1melse[0m
+2026-12-31T05:22:39.3112906Z [36;1m  echo "上游有更新：触发一次 build.yml（自动发现目标 → 分片编译 → 回归验证 → 发布 Release）"[0m
+2026-12-31T05:22:39.3113349Z [36;1m  echo "changed=true" >> "$GITHUB_OUTPUT"[0m
+2026-12-31T05:22:39.3113681Z [36;1mfi[0m
+2026-12-31T05:22:39.3147204Z shell: /usr/bin/bash -e {0}
+2026-12-31T05:22:39.3147488Z env:
+2026-12-31T05:22:39.3149659Z   GH_TOKEN: ***
+2026-12-31T05:22:39.3149911Z   UP_SHORT: d0bce4e
+2026-12-31T05:22:39.3150174Z ##[endgroup]
+2026-12-31T05:22:39.9009666Z 最新 Release：v2026.10-g92bc4f5
+2026-12-31T05:22:39.9025682Z 上游有更新：触发一次 build.yml（自动发现目标 → 分片编译 → 回归验证 → 发布 Release）
+2026-12-31T05:22:39.9098525Z Evaluate and set job outputs
+2026-12-31T05:22:39.9106043Z Set output 'changed'
+2026-12-31T05:22:39.9108557Z Set output 'sha'
+2026-12-31T05:22:39.9109922Z Set output 'short'
+2026-12-31T05:22:39.9111257Z Cleaning up orphan processes

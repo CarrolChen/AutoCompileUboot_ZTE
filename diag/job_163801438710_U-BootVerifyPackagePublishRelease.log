@@ -1,0 +1,472 @@
+﻿2026-12-31T05:30:07.6020584Z Current runner version: '2.338.2'
+2026-12-31T05:30:07.6054252Z ##[group]Runner Image Provisioner
+2026-12-31T05:30:07.6055639Z Hosted Compute Agent
+2026-12-31T05:30:07.6056715Z Version: 20261111.635
+2026-12-31T05:30:07.6057769Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-31T05:30:07.6059012Z Build Date: 2026-11-11T01:49:01Z
+2026-12-31T05:30:07.6060281Z Worker ID: {edced0e7-71fc-4556-9e6e-ea6b9644c348}
+2026-12-31T05:30:07.6061679Z Region: eastus
+2026-12-31T05:30:07.6062807Z Cloud: Azure
+2026-12-31T05:30:07.6063711Z ##[endgroup]
+2026-12-31T05:30:07.6066246Z ##[group]Operating System
+2026-12-31T05:30:07.6067438Z Ubuntu
+2026-12-31T05:30:07.6068258Z 24.04.5
+2026-12-31T05:30:07.6069162Z LTS
+2026-12-31T05:30:07.6070051Z ##[endgroup]
+2026-12-31T05:30:07.6070999Z ##[group]Runner Image
+2026-12-31T05:30:07.6072811Z Image: ubuntu-24.04
+2026-12-31T05:30:07.6073834Z Version: 20261129.29.1
+2026-12-31T05:30:07.6076032Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-31T05:30:07.6078903Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-31T05:30:07.6080738Z ##[endgroup]
+2026-12-31T05:30:07.6083119Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T05:30:07.6086103Z Actions: read
+2026-12-31T05:30:07.6087021Z Contents: write
+2026-12-31T05:30:07.6088157Z Metadata: read
+2026-12-31T05:30:07.6089098Z ##[endgroup]
+2026-12-31T05:30:07.6092357Z Secret source: Actions
+2026-12-31T05:30:07.6093806Z Cache mode: write
+2026-12-31T05:30:07.6095459Z Prepare workflow directory
+2026-12-31T05:30:07.6652233Z Prepare all required actions
+2026-12-31T05:30:07.6728136Z Getting action download info
+2026-12-31T05:30:07.9756614Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T05:30:08.0932255Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-31T05:30:08.2589074Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T05:30:08.4802779Z Uses: CarrolChen/AutoCompileUboot_ZTE/.github/workflows/build.yml@refs/heads/main (41eb54faf23a70c2c2dff3be721c1b60900476e9)
+2026-12-31T05:30:08.4807580Z ##[group] Inputs
+2026-12-31T05:30:08.4808168Z   upstream_ref: main
+2026-12-31T05:30:08.4808693Z   boards_filter: 
+2026-12-31T05:30:08.4809176Z   shards: 4
+2026-12-31T05:30:08.4810020Z   publish_release: true
+2026-12-31T05:30:08.4810574Z   force_rebuild: false
+2026-12-31T05:30:08.4811088Z ##[endgroup]
+2026-12-31T05:30:08.4812028Z Complete job name: 调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release
+2026-12-31T05:30:08.5768205Z ##[group]Run actions/checkout@v4
+2026-12-31T05:30:08.5769162Z with:
+2026-12-31T05:30:08.5769778Z   repository: CarrolChen/AutoCompileUboot_ZTE
+2026-12-31T05:30:08.5773942Z   token: ***
+2026-12-31T05:30:08.5774435Z   ssh-strict: true
+2026-12-31T05:30:08.5774924Z   ssh-user: git
+2026-12-31T05:30:08.5775411Z   persist-credentials: true
+2026-12-31T05:30:08.5775973Z   clean: true
+2026-12-31T05:30:08.5776453Z   sparse-checkout-cone-mode: true
+2026-12-31T05:30:08.5777023Z   fetch-depth: 1
+2026-12-31T05:30:08.5777493Z   fetch-tags: false
+2026-12-31T05:30:08.5777978Z   show-progress: true
+2026-12-31T05:30:08.5778461Z   lfs: false
+2026-12-31T05:30:08.5778904Z   submodules: false
+2026-12-31T05:30:08.5779386Z   set-safe-directory: true
+2026-12-31T05:30:08.5779945Z   allow-unsafe-pr-checkout: false
+2026-12-31T05:30:08.5780776Z env:
+2026-12-31T05:30:08.5781406Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:30:08.5782089Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:30:08.5783073Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:30:08.5783964Z   APT_CACHE_VERSION: v1
+2026-12-31T05:30:08.5784471Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:30:08.5784989Z ##[endgroup]
+2026-12-31T05:30:08.8389942Z Syncing repository: CarrolChen/AutoCompileUboot_ZTE
+2026-12-31T05:30:08.8392867Z ##[group]Getting Git version info
+2026-12-31T05:30:08.8394896Z Working directory is '/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE'
+2026-12-31T05:30:08.8397144Z [command]/usr/bin/git version
+2026-12-31T05:30:08.8470693Z git version 2.56.1
+2026-12-31T05:30:08.8496379Z ##[endgroup]
+2026-12-31T05:30:08.8511849Z Temporarily overriding HOME='/home/runner/work/_temp/f751eff2-fec8-445d-aa20-6c9a77525294' before making global git config changes
+2026-12-31T05:30:08.8514198Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T05:30:08.8523379Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE
+2026-12-31T05:30:08.8568986Z Deleting the contents of '/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE'
+2026-12-31T05:30:08.8583293Z ##[group]Initializing the repository
+2026-12-31T05:30:08.8584236Z [command]/usr/bin/git init /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE
+2026-12-31T05:30:08.8686350Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T05:30:08.8688379Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T05:30:08.8689556Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T05:30:08.8690360Z hint: call:
+2026-12-31T05:30:08.8690795Z hint:
+2026-12-31T05:30:08.8691716Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T05:30:08.8692577Z hint:
+2026-12-31T05:30:08.8693268Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T05:30:08.8694307Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T05:30:08.8695474Z hint:
+2026-12-31T05:30:08.8696347Z hint: 	git branch -m <name>
+2026-12-31T05:30:08.8697271Z hint:
+2026-12-31T05:30:08.8698458Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T05:30:08.8700023Z Initialized empty Git repository in /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/.git/
+2026-12-31T05:30:08.8712925Z [command]/usr/bin/git remote add origin https://github.com/CarrolChen/AutoCompileUboot_ZTE
+2026-12-31T05:30:08.8774265Z ##[endgroup]
+2026-12-31T05:30:08.8775868Z ##[group]Disabling automatic garbage collection
+2026-12-31T05:30:08.8777588Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T05:30:08.8857863Z ##[endgroup]
+2026-12-31T05:30:08.8858981Z ##[group]Setting up auth
+2026-12-31T05:30:08.8860375Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T05:30:08.8875158Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T05:30:08.9275592Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T05:30:08.9343545Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T05:30:08.9607540Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T05:30:08.9654635Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T05:30:08.9895177Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T05:30:08.9947135Z ##[endgroup]
+2026-12-31T05:30:08.9948222Z ##[group]Fetching the repository
+2026-12-31T05:30:08.9960182Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +41eb54faf23a70c2c2dff3be721c1b60900476e9:refs/remotes/origin/main
+2026-12-31T05:30:09.1870024Z From https://github.com/CarrolChen/AutoCompileUboot_ZTE
+2026-12-31T05:30:09.1871878Z  * [new ref]         41eb54faf23a70c2c2dff3be721c1b60900476e9 -> origin/main
+2026-12-31T05:30:09.1877336Z ##[endgroup]
+2026-12-31T05:30:09.1879000Z ##[group]Determining the checkout info
+2026-12-31T05:30:09.1880948Z ##[endgroup]
+2026-12-31T05:30:09.1888483Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T05:30:09.1955877Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T05:30:09.1996284Z ##[group]Checking out the ref
+2026-12-31T05:30:09.2001649Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-31T05:30:09.2086348Z Switched to a new branch 'main'
+2026-12-31T05:30:09.2093253Z branch 'main' set up to track 'origin/main'.
+2026-12-31T05:30:09.2099863Z ##[endgroup]
+2026-12-31T05:30:09.2158155Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T05:30:09.2192500Z 41eb54faf23a70c2c2dff3be721c1b60900476e9
+2026-12-31T05:30:09.2583637Z ##[group]Run actions/checkout@v4
+2026-12-31T05:30:09.2584267Z with:
+2026-12-31T05:30:09.2584718Z   repository: fxfall/zwrt-uboot
+2026-12-31T05:30:09.2585314Z   ref: d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:30:09.2585975Z   path: upstream-uboot
+2026-12-31T05:30:09.2586462Z   fetch-depth: 1
+2026-12-31T05:30:09.2590320Z   token: ***
+2026-12-31T05:30:09.2590778Z   ssh-strict: true
+2026-12-31T05:30:09.2591419Z   ssh-user: git
+2026-12-31T05:30:09.2591906Z   persist-credentials: true
+2026-12-31T05:30:09.2592427Z   clean: true
+2026-12-31T05:30:09.2592909Z   sparse-checkout-cone-mode: true
+2026-12-31T05:30:09.2593470Z   fetch-tags: false
+2026-12-31T05:30:09.2593948Z   show-progress: true
+2026-12-31T05:30:09.2594431Z   lfs: false
+2026-12-31T05:30:09.2594875Z   submodules: false
+2026-12-31T05:30:09.2595363Z   set-safe-directory: true
+2026-12-31T05:30:09.2595908Z   allow-unsafe-pr-checkout: false
+2026-12-31T05:30:09.2596453Z env:
+2026-12-31T05:30:09.2596947Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:30:09.2597585Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:30:09.2598563Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:30:09.2599586Z   APT_CACHE_VERSION: v1
+2026-12-31T05:30:09.2600450Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:30:09.2601518Z ##[endgroup]
+2026-12-31T05:30:09.3465698Z Syncing repository: fxfall/zwrt-uboot
+2026-12-31T05:30:09.3480782Z ##[group]Getting Git version info
+2026-12-31T05:30:09.3482778Z Working directory is '/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot'
+2026-12-31T05:30:09.3527316Z [command]/usr/bin/git version
+2026-12-31T05:30:09.3574158Z git version 2.56.1
+2026-12-31T05:30:09.3595682Z ##[endgroup]
+2026-12-31T05:30:09.3609582Z Temporarily overriding HOME='/home/runner/work/_temp/d80efc27-aca2-4559-acae-e207e65d6bc1' before making global git config changes
+2026-12-31T05:30:09.3612434Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T05:30:09.3616026Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot
+2026-12-31T05:30:09.3653472Z ##[group]Initializing the repository
+2026-12-31T05:30:09.3657764Z [command]/usr/bin/git init /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot
+2026-12-31T05:30:09.3712907Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T05:30:09.3715244Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T05:30:09.3717396Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T05:30:09.3719196Z hint: call:
+2026-12-31T05:30:09.3720538Z hint:
+2026-12-31T05:30:09.3721933Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T05:30:09.3723133Z hint:
+2026-12-31T05:30:09.3724218Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T05:30:09.3726035Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T05:30:09.3727973Z hint:
+2026-12-31T05:30:09.3728733Z hint: 	git branch -m <name>
+2026-12-31T05:30:09.3729620Z hint:
+2026-12-31T05:30:09.3730347Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T05:30:09.3732362Z Initialized empty Git repository in /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot/.git/
+2026-12-31T05:30:09.3736028Z [command]/usr/bin/git remote add origin https://github.com/fxfall/zwrt-uboot
+2026-12-31T05:30:09.3764593Z ##[endgroup]
+2026-12-31T05:30:09.3766224Z ##[group]Disabling automatic garbage collection
+2026-12-31T05:30:09.3768211Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T05:30:09.3811891Z ##[endgroup]
+2026-12-31T05:30:09.3816997Z ##[group]Setting up auth
+2026-12-31T05:30:09.3826365Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T05:30:09.3863082Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T05:30:09.4162641Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T05:30:09.4203718Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T05:30:09.4476243Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T05:30:09.4532216Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T05:30:09.4819132Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T05:30:09.4880636Z ##[endgroup]
+2026-12-31T05:30:09.4882113Z ##[group]Fetching the repository
+2026-12-31T05:30:09.4894739Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:30:11.7098365Z From https://github.com/fxfall/zwrt-uboot
+2026-12-31T05:30:11.7100285Z  * branch              d0bce4ed99615b2a0748ec9d6c312cd938f62b72 -> FETCH_HEAD
+2026-12-31T05:30:11.7106078Z ##[endgroup]
+2026-12-31T05:30:11.7107074Z ##[group]Determining the checkout info
+2026-12-31T05:30:11.7109374Z ##[endgroup]
+2026-12-31T05:30:11.7116009Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T05:30:11.7168754Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T05:30:11.7209522Z ##[group]Checking out the ref
+2026-12-31T05:30:11.7214954Z [command]/usr/bin/git checkout --progress --force d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:30:12.7743399Z Updating files:  45% (17475/38509)
+2026-12-31T05:30:12.8017721Z Updating files:  46% (17715/38509)
+2026-12-31T05:30:12.8203216Z Updating files:  47% (18100/38509)
+2026-12-31T05:30:12.8386119Z Updating files:  48% (18485/38509)
+2026-12-31T05:30:12.8562556Z Updating files:  49% (18870/38509)
+2026-12-31T05:30:12.8742684Z Updating files:  50% (19255/38509)
+2026-12-31T05:30:12.8915598Z Updating files:  51% (19640/38509)
+2026-12-31T05:30:12.9091066Z Updating files:  52% (20025/38509)
+2026-12-31T05:30:12.9260799Z Updating files:  53% (20410/38509)
+2026-12-31T05:30:12.9448215Z Updating files:  54% (20795/38509)
+2026-12-31T05:30:12.9625657Z Updating files:  55% (21180/38509)
+2026-12-31T05:30:12.9819136Z Updating files:  56% (21566/38509)
+2026-12-31T05:30:13.0009622Z Updating files:  57% (21951/38509)
+2026-12-31T05:30:13.0197426Z Updating files:  58% (22336/38509)
+2026-12-31T05:30:13.0378988Z Updating files:  59% (22721/38509)
+2026-12-31T05:30:13.0559663Z Updating files:  60% (23106/38509)
+2026-12-31T05:30:13.0743125Z Updating files:  61% (23491/38509)
+2026-12-31T05:30:13.0918693Z Updating files:  62% (23876/38509)
+2026-12-31T05:30:13.1129251Z Updating files:  63% (24261/38509)
+2026-12-31T05:30:13.1330526Z Updating files:  64% (24646/38509)
+2026-12-31T05:30:13.1510496Z Updating files:  65% (25031/38509)
+2026-12-31T05:30:13.1712181Z Updating files:  66% (25416/38509)
+2026-12-31T05:30:13.1900843Z Updating files:  67% (25802/38509)
+2026-12-31T05:30:13.2106238Z Updating files:  68% (26187/38509)
+2026-12-31T05:30:13.2330549Z Updating files:  69% (26572/38509)
+2026-12-31T05:30:13.2588444Z Updating files:  70% (26957/38509)
+2026-12-31T05:30:13.2854026Z Updating files:  71% (27342/38509)
+2026-12-31T05:30:13.3071787Z Updating files:  72% (27727/38509)
+2026-12-31T05:30:13.3275477Z Updating files:  73% (28112/38509)
+2026-12-31T05:30:13.3475372Z Updating files:  74% (28497/38509)
+2026-12-31T05:30:13.3701675Z Updating files:  75% (28882/38509)
+2026-12-31T05:30:13.3936052Z Updating files:  76% (29267/38509)
+2026-12-31T05:30:13.4203932Z Updating files:  77% (29652/38509)
+2026-12-31T05:30:13.4476824Z Updating files:  78% (30038/38509)
+2026-12-31T05:30:13.4720715Z Updating files:  79% (30423/38509)
+2026-12-31T05:30:13.4969832Z Updating files:  80% (30808/38509)
+2026-12-31T05:30:13.5176758Z Updating files:  81% (31193/38509)
+2026-12-31T05:30:13.5359156Z Updating files:  82% (31578/38509)
+2026-12-31T05:30:13.5615066Z Updating files:  83% (31963/38509)
+2026-12-31T05:30:13.5800312Z Updating files:  84% (32348/38509)
+2026-12-31T05:30:13.5982021Z Updating files:  85% (32733/38509)
+2026-12-31T05:30:13.6219380Z Updating files:  86% (33118/38509)
+2026-12-31T05:30:13.6462925Z Updating files:  87% (33503/38509)
+2026-12-31T05:30:13.6726127Z Updating files:  88% (33888/38509)
+2026-12-31T05:30:13.6968062Z Updating files:  89% (34274/38509)
+2026-12-31T05:30:13.7288502Z Updating files:  90% (34659/38509)
+2026-12-31T05:30:13.7553816Z Updating files:  91% (35044/38509)
+2026-12-31T05:30:13.7647343Z Updating files:  91% (35347/38509)
+2026-12-31T05:30:13.7975479Z Updating files:  92% (35429/38509)
+2026-12-31T05:30:13.8183104Z Updating files:  93% (35814/38509)
+2026-12-31T05:30:13.8723858Z Updating files:  94% (36199/38509)
+2026-12-31T05:30:13.9171878Z Updating files:  95% (36584/38509)
+2026-12-31T05:30:13.9396325Z Updating files:  96% (36969/38509)
+2026-12-31T05:30:13.9613599Z Updating files:  97% (37354/38509)
+2026-12-31T05:30:13.9744872Z Updating files:  98% (37739/38509)
+2026-12-31T05:30:14.0033622Z Updating files:  99% (38124/38509)
+2026-12-31T05:30:14.0034206Z Updating files: 100% (38509/38509)
+2026-12-31T05:30:14.0034762Z Updating files: 100% (38509/38509), done.
+2026-12-31T05:30:14.0373498Z Note: switching to 'd0bce4ed99615b2a0748ec9d6c312cd938f62b72'.
+2026-12-31T05:30:14.0374027Z 
+2026-12-31T05:30:14.0374535Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-31T05:30:14.0375371Z changes and commit them, and you can discard any commits you make in this
+2026-12-31T05:30:14.0376198Z state without impacting any branches by switching back to a branch.
+2026-12-31T05:30:14.0376673Z 
+2026-12-31T05:30:14.0377098Z If you want to create a new branch to retain commits you create, you may
+2026-12-31T05:30:14.0377867Z do so (now or later) by using -c with the switch command. Example:
+2026-12-31T05:30:14.0378307Z 
+2026-12-31T05:30:14.0378490Z   git switch -c <new-branch-name>
+2026-12-31T05:30:14.0378805Z 
+2026-12-31T05:30:14.0378967Z Or undo this operation with:
+2026-12-31T05:30:14.0379233Z 
+2026-12-31T05:30:14.0379375Z   git switch -
+2026-12-31T05:30:14.0379583Z 
+2026-12-31T05:30:14.0379939Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-31T05:30:14.0380477Z 
+2026-12-31T05:30:14.0381156Z HEAD is now at d0bce4ed chore(zx27913x,tools): expand 256K headroom across toolchains via DTS NAND gating and single-partition LTO
+2026-12-31T05:30:14.0429471Z ##[endgroup]
+2026-12-31T05:30:14.0482515Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T05:30:14.0516922Z d0bce4ed99615b2a0748ec9d6c312cd938f62b72
+2026-12-31T05:30:14.0688705Z ##[group]Run actions/download-artifact@v4
+2026-12-31T05:30:14.0689024Z with:
+2026-12-31T05:30:14.0689242Z   path: downloaded-artifacts
+2026-12-31T05:30:14.0689514Z   merge-multiple: false
+2026-12-31T05:30:14.0689794Z   repository: CarrolChen/AutoCompileUboot_ZTE
+2026-12-31T05:30:14.0690097Z   run-id: 52908045714
+2026-12-31T05:30:14.0690475Z env:
+2026-12-31T05:30:14.0690680Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:30:14.0690984Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:30:14.0691747Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:30:14.0692187Z   APT_CACHE_VERSION: v1
+2026-12-31T05:30:14.0692418Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:30:14.0692646Z ##[endgroup]
+2026-12-31T05:30:14.2439466Z (node:2435) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T05:30:14.2440575Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T05:30:14.3510494Z Found 6 artifact(s)
+2026-12-31T05:30:14.3512165Z No input name, artifact-ids or pattern filtered specified, downloading all artifacts
+2026-12-31T05:30:14.3513167Z An extra directory with the artifact name will be created for each download
+2026-12-31T05:30:14.3513972Z Preparing to download the following artifacts:
+2026-12-31T05:30:14.3515182Z - shard-out-2 (ID: 18307181182, Size: 7308856, Expected Digest: sha256:00e6a21e8b53149442edb1978c7e349b3ddabd5e40d78e397bf25fa9f84d956c)
+2026-12-31T05:30:14.3516950Z - zwrt-bootctl (ID: 18307050316, Size: 47306, Expected Digest: sha256:88de11766550a36090fcaaf8812a2942fdf7498181e5a4e93619e6ee82904821)
+2026-12-31T05:30:14.3518681Z - build-metadata (ID: 18306576258, Size: 2828, Expected Digest: sha256:ea57f1f6d477c4951ed3c805f4abeb920b71217627f6e3fbf47582ed0526a10b)
+2026-12-31T05:30:14.3520483Z - shard-out-4 (ID: 18306504497, Size: 2820240, Expected Digest: sha256:144069a2734a63e4dc473b6a9ea7a482ff4e633e2d77899be14df0021e45be5d)
+2026-12-31T05:30:14.3522493Z - shard-out-3 (ID: 18306064421, Size: 4547320, Expected Digest: sha256:00d25bf76fa88bd8bd261d4f805f0c830acea16cba51aa3578e1b20413fd6734)
+2026-12-31T05:30:14.3524341Z - shard-out-1 (ID: 18305958542, Size: 5387840, Expected Digest: sha256:0dfe4eb2252cb9dd18aa9d80646427f740bf6cc5ca5c17233d884de6d1ed1224)
+2026-12-31T05:30:14.5103881Z Redirecting to blob download url: https://productionresultssa6.blob.core.windows.net/actions-results/afa58de9-0201-8bd2-88e7-91954848cf07/workflow-job-run-03366212-ad8e-515d-8988-3a63d40ddd80/artifacts/fd39739d4d443ce4d97a536b437df6d82e994f46a47d3263a40cd9168b0990a4.zip
+2026-12-31T05:30:14.5107289Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/shard-out-2
+2026-12-31T05:30:14.5205502Z Redirecting to blob download url: https://productionresultssa6.blob.core.windows.net/actions-results/afa58de9-0201-8bd2-88e7-91954848cf07/workflow-job-run-ffeb1dd6-69c3-51eb-aeee-2edbee718386/artifacts/247964d2887a55a2ca33d9d55812b08ec5d8ca37b6831f28f377117ae3cf0fda.zip
+2026-12-31T05:30:14.5207036Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/shard-out-3
+2026-12-31T05:30:14.5219686Z Redirecting to blob download url: https://productionresultssa6.blob.core.windows.net/actions-results/afa58de9-0201-8bd2-88e7-91954848cf07/workflow-job-run-2329600b-30df-5739-be7c-fefa9de3ae0e/artifacts/949b1501f626f1b04349f41b84a13c0e6dded29384bdaa93d668368140550481.zip
+2026-12-31T05:30:14.5221576Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/build-metadata
+2026-12-31T05:30:14.5241878Z Redirecting to blob download url: https://productionresultssa6.blob.core.windows.net/actions-results/afa58de9-0201-8bd2-88e7-91954848cf07/workflow-job-run-2329600b-30df-5739-be7c-fefa9de3ae0e/artifacts/0777ce70b01850eb6a4bc97022d3e10511c86ff3d3cac835b58f26eece56dc19.zip
+2026-12-31T05:30:14.5245312Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/zwrt-bootctl
+2026-12-31T05:30:14.5330602Z Redirecting to blob download url: https://productionresultssa6.blob.core.windows.net/actions-results/afa58de9-0201-8bd2-88e7-91954848cf07/workflow-job-run-5e3fd6ff-b9a5-5019-a2c4-ebd371687172/artifacts/e02223165323aee7214b2a81596a531c8b0e7e59fca55ad0b2b81a955d58f361.zip
+2026-12-31T05:30:14.5334052Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/shard-out-1
+2026-12-31T05:30:14.5716442Z (node:2435) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-31T05:30:14.5756969Z SHA256 digest of downloaded artifact is ea57f1f6d477c4951ed3c805f4abeb920b71217627f6e3fbf47582ed0526a10b
+2026-12-31T05:30:14.5757881Z Artifact download completed successfully.
+2026-12-31T05:30:14.5824291Z Redirecting to blob download url: https://productionresultssa6.blob.core.windows.net/actions-results/afa58de9-0201-8bd2-88e7-91954848cf07/workflow-job-run-53f3b128-c9df-590d-ade4-c7cc6dddef70/artifacts/22fd83ff2b35bd91b4e29b2e0fb479529f0171cae588d1f4f2d24431cc8defc2.zip
+2026-12-31T05:30:14.5826235Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/shard-out-4
+2026-12-31T05:30:14.6065248Z SHA256 digest of downloaded artifact is 88de11766550a36090fcaaf8812a2942fdf7498181e5a4e93619e6ee82904821
+2026-12-31T05:30:14.6066031Z Artifact download completed successfully.
+2026-12-31T05:30:14.7821003Z SHA256 digest of downloaded artifact is 144069a2734a63e4dc473b6a9ea7a482ff4e633e2d77899be14df0021e45be5d
+2026-12-31T05:30:14.7823945Z Artifact download completed successfully.
+2026-12-31T05:30:14.8724504Z SHA256 digest of downloaded artifact is 00d25bf76fa88bd8bd261d4f805f0c830acea16cba51aa3578e1b20413fd6734
+2026-12-31T05:30:14.8726263Z Artifact download completed successfully.
+2026-12-31T05:30:14.9202471Z SHA256 digest of downloaded artifact is 0dfe4eb2252cb9dd18aa9d80646427f740bf6cc5ca5c17233d884de6d1ed1224
+2026-12-31T05:30:14.9203633Z Artifact download completed successfully.
+2026-12-31T05:30:14.9534496Z SHA256 digest of downloaded artifact is 00e6a21e8b53149442edb1978c7e349b3ddabd5e40d78e397bf25fa9f84d956c
+2026-12-31T05:30:14.9535536Z Artifact download completed successfully.
+2026-12-31T05:30:14.9536136Z Total of 6 artifact(s) downloaded
+2026-12-31T05:30:14.9541716Z Download artifact has finished successfully
+2026-12-31T05:30:14.9757166Z ##[group]Run bash scripts/verify_and_package.sh \
+2026-12-31T05:30:14.9757689Z [36;1mbash scripts/verify_and_package.sh \[0m
+2026-12-31T05:30:14.9758080Z [36;1m  --uboot-root upstream-uboot \[0m
+2026-12-31T05:30:14.9758469Z [36;1m  --artifacts-dir downloaded-artifacts \[0m
+2026-12-31T05:30:14.9758848Z [36;1m  --release-dir release-out \[0m
+2026-12-31T05:30:14.9759286Z [36;1m  --upstream-sha "d0bce4ed99615b2a0748ec9d6c312cd938f62b72" \[0m
+2026-12-31T05:30:14.9759745Z [36;1m  --upstream-short "d0bce4e" \[0m
+2026-12-31T05:30:14.9760108Z [36;1m  --release-tag "v2026.10-gd0bce4e" \[0m
+2026-12-31T05:30:14.9760563Z [36;1m  --manifest downloaded-artifacts/build-metadata/manifest.json[0m
+2026-12-31T05:30:14.9808397Z shell: /usr/bin/bash -e {0}
+2026-12-31T05:30:14.9808721Z env:
+2026-12-31T05:30:14.9808976Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+2026-12-31T05:30:14.9809349Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+2026-12-31T05:30:14.9809901Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+2026-12-31T05:30:14.9810379Z   APT_CACHE_VERSION: v1
+2026-12-31T05:30:14.9810653Z   CCACHE_SCHEMA_VERSION: v1
+2026-12-31T05:30:14.9810931Z ##[endgroup]
+2026-12-31T05:30:15.2763483Z [verify] Collected 75 .uimg files, 37 installers, 75 symbol maps.
+2026-12-31T05:30:15.6520933Z [preflight] No known upstream host-test hotfix needed.
+2026-12-31T05:30:15.6522357Z [preflight] Upstream host-test static undefined-name check passed.
+2026-12-31T05:30:15.6569524Z [verify] Running upstream host regression test suite (test_zwrt_uboot_host.py)...
+2026-12-31T05:30:37.8210509Z   [PASS] real uImage cmdc_hx5_fm1pro-zx279132-probe-ro-uboot2026.10-gd0bce4e.uimg: 216048 B (headroom 46096 B)
+2026-12-31T05:30:37.8211868Z   [PASS] real uImage cmdc_hx5_fm1pro-zx279132-uboot2026.10-gd0bce4e.uimg: 243024 B (headroom 19120 B)
+2026-12-31T05:30:37.8212922Z   [PASS] real uImage d849n_cm-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 226616 B (headroom 35528 B)
+2026-12-31T05:30:37.8213658Z   [PASS] real uImage d849n_cm-zx279133-uboot2026.10-gd0bce4e.uimg: 246616 B (headroom 15528 B)
+2026-12-31T05:30:37.8214370Z   [PASS] real uImage d849n_cu-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 226400 B (headroom 35744 B)
+2026-12-31T05:30:37.8215070Z   [PASS] real uImage d849n_cu-zx279133-uboot2026.10-gd0bce4e.uimg: 246368 B (headroom 15776 B)
+2026-12-31T05:30:37.8215775Z   [PASS] real uImage dcmg150-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 232240 B (headroom 29904 B)
+2026-12-31T05:30:37.8216471Z   [PASS] real uImage dcmg150-zx279133-uboot2026.10-gd0bce4e.uimg: 253352 B (headroom 8792 B)
+2026-12-31T05:30:37.8217181Z   [PASS] real uImage f7005mv3-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 223888 B (headroom 38256 B)
+2026-12-31T05:30:37.8217890Z   [PASS] real uImage f7005mv3-zx279133-uboot2026.10-gd0bce4e.uimg: 243704 B (headroom 18440 B)
+2026-12-31T05:30:37.8218631Z   [PASS] real uImage f7005tv3-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 223528 B (headroom 38616 B)
+2026-12-31T05:30:37.8219359Z   [PASS] real uImage f7005tv3-zx279133-uboot2026.10-gd0bce4e.uimg: 243504 B (headroom 18640 B)
+2026-12-31T05:30:37.8220095Z   [PASS] real uImage f7015mv3-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 223392 B (headroom 38752 B)
+2026-12-31T05:30:37.8220800Z   [PASS] real uImage f7015mv3-zx279133-uboot2026.10-gd0bce4e.uimg: 243416 B (headroom 18728 B)
+2026-12-31T05:30:37.8221630Z   [PASS] real uImage f7015tv3-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 223264 B (headroom 38880 B)
+2026-12-31T05:30:37.8222308Z   [PASS] real uImage f7015tv3-zx279133-uboot2026.10-gd0bce4e.uimg: 243304 B (headroom 18840 B)
+2026-12-31T05:30:37.8222998Z   [PASS] real uImage f7015uv3b-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 223440 B (headroom 38704 B)
+2026-12-31T05:30:37.8223697Z   [PASS] real uImage f7015uv3b-zx279133-uboot2026.10-gd0bce4e.uimg: 243464 B (headroom 18680 B)
+2026-12-31T05:30:37.8224408Z   [PASS] real uImage f7615mv3-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 223496 B (headroom 38648 B)
+2026-12-31T05:30:37.8225300Z   [PASS] real uImage f7615mv3-zx279133-uboot2026.10-gd0bce4e.uimg: 243520 B (headroom 18624 B)
+2026-12-31T05:30:37.8226042Z   [PASS] real uImage f7615mv30-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 224112 B (headroom 38032 B)
+2026-12-31T05:30:37.8226752Z   [PASS] real uImage f7615mv30-zx279133-uboot2026.10-gd0bce4e.uimg: 243880 B (headroom 18264 B)
+2026-12-31T05:30:37.8227450Z   [PASS] real uImage f7615tv3_4m-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 223560 B (headroom 38584 B)
+2026-12-31T05:30:37.8228157Z   [PASS] real uImage f7615tv3_4m-zx279133-uboot2026.10-gd0bce4e.uimg: 243544 B (headroom 18600 B)
+2026-12-31T05:30:37.8228860Z   [PASS] real uImage f7615uv3b-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 223400 B (headroom 38744 B)
+2026-12-31T05:30:37.8229562Z   [PASS] real uImage f7615uv3b-zx279133-uboot2026.10-gd0bce4e.uimg: 243432 B (headroom 18712 B)
+2026-12-31T05:30:37.8230268Z   [PASS] real uImage fxm6000-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 232264 B (headroom 29880 B)
+2026-12-31T05:30:37.8230970Z   [PASS] real uImage fxm6000-zx279133-uboot2026.10-gd0bce4e.uimg: 253368 B (headroom 8776 B)
+2026-12-31T05:30:37.8231775Z   [PASS] real uImage g100-zx279132-probe-ro-uboot2026.10-gd0bce4e.uimg: 214520 B (headroom 47624 B)
+2026-12-31T05:30:37.8232449Z   [PASS] real uImage g100-zx279132-uboot2026.10-gd0bce4e.uimg: 241256 B (headroom 20888 B)
+2026-12-31T05:30:37.8233135Z   [PASS] real uImage g100s_17n3-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 228000 B (headroom 34144 B)
+2026-12-31T05:30:37.8233831Z   [PASS] real uImage g100s_17n3-zx279133-uboot2026.10-gd0bce4e.uimg: 247800 B (headroom 14344 B)
+2026-12-31T05:30:37.8234506Z   [PASS] real uImage g301-zx279132-probe-ro-uboot2026.10-gd0bce4e.uimg: 215632 B (headroom 46512 B)
+2026-12-31T05:30:37.8235166Z   [PASS] real uImage g301-zx279132-uboot2026.10-gd0bce4e.uimg: 242456 B (headroom 19688 B)
+2026-12-31T05:30:37.8235961Z   [PASS] real uImage g7606v6-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 229376 B (headroom 32768 B)
+2026-12-31T05:30:37.8236639Z   [PASS] real uImage g7606v6-zx279133-uboot2026.10-gd0bce4e.uimg: 249352 B (headroom 12792 B)
+2026-12-31T05:30:37.8237314Z   [PASS] real uImage g7611v2-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 210032 B (headroom 52112 B)
+2026-12-31T05:30:37.8237985Z   [PASS] real uImage g7611v2-zx279133-uboot2026.10-gd0bce4e.uimg: 229672 B (headroom 32472 B)
+2026-12-31T05:30:37.8238653Z   [PASS] real uImage g7615-zx279132-probe-ro-uboot2026.10-gd0bce4e.uimg: 216024 B (headroom 46120 B)
+2026-12-31T05:30:37.8239311Z   [PASS] real uImage g7615-zx279132-uboot2026.10-gd0bce4e.uimg: 243024 B (headroom 19120 B)
+2026-12-31T05:30:37.8239987Z   [PASS] real uImage g7615a-zx279132-probe-ro-uboot2026.10-gd0bce4e.uimg: 215752 B (headroom 46392 B)
+2026-12-31T05:30:37.8240698Z   [PASS] real uImage g7615a-zx279132-uboot2026.10-gd0bce4e.uimg: 242712 B (headroom 19432 B)
+2026-12-31T05:30:37.8241489Z   [PASS] real uImage g7615av5-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 229824 B (headroom 32320 B)
+2026-12-31T05:30:37.8242186Z   [PASS] real uImage g7615av5-zx279133-uboot2026.10-gd0bce4e.uimg: 249592 B (headroom 12552 B)
+2026-12-31T05:30:37.8242871Z   [PASS] real uImage g7615v2-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 229288 B (headroom 32856 B)
+2026-12-31T05:30:37.8243550Z   [PASS] real uImage g7615v2-zx279133-uboot2026.10-gd0bce4e.uimg: 249272 B (headroom 12872 B)
+2026-12-31T05:30:37.8244226Z   [PASS] real uImage g7715v5-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 229664 B (headroom 32480 B)
+2026-12-31T05:30:37.8244897Z   [PASS] real uImage g7715v5-zx279133-uboot2026.10-gd0bce4e.uimg: 249456 B (headroom 12688 B)
+2026-12-31T05:30:37.8245572Z   [PASS] real uImage g7716v6-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 230000 B (headroom 32144 B)
+2026-12-31T05:30:37.8246244Z   [PASS] real uImage g7716v6-zx279133-uboot2026.10-gd0bce4e.uimg: 249768 B (headroom 12376 B)
+2026-12-31T05:30:37.8246947Z   [PASS] real uImage hx5_9salite-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 226368 B (headroom 35776 B)
+2026-12-31T05:30:37.8247795Z   [PASS] real uImage hx5_9salite-zx279133-uboot2026.10-gd0bce4e.uimg: 252392 B (headroom 9752 B)
+2026-12-31T05:30:37.8248514Z   [PASS] real uImage ruijie_t60g-zx279131-probe-ro-uboot2026.10-gd0bce4e.uimg: 215800 B (headroom 46344 B)
+2026-12-31T05:30:37.8249223Z   [PASS] real uImage ruijie_t60g-zx279131-uboot2026.10-gd0bce4e.uimg: 242248 B (headroom 19896 B)
+2026-12-31T05:30:37.8249922Z   [PASS] real uImage sg350h-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 226208 B (headroom 35936 B)
+2026-12-31T05:30:37.8250594Z   [PASS] real uImage sg350h-zx279133-uboot2026.10-gd0bce4e.uimg: 252224 B (headroom 9920 B)
+2026-12-31T05:30:37.8251418Z   [PASS] real uImage sg651h-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 226336 B (headroom 35808 B)
+2026-12-31T05:30:37.8252204Z   [PASS] real uImage sg651h-zx279133-uboot2026.10-gd0bce4e.uimg: 246328 B (headroom 15816 B)
+2026-12-31T05:30:37.8252889Z   [PASS] real uImage sg659hz-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 226520 B (headroom 35624 B)
+2026-12-31T05:30:37.8253573Z   [PASS] real uImage sg659hz-zx279133-uboot2026.10-gd0bce4e.uimg: 246504 B (headroom 15640 B)
+2026-12-31T05:30:37.8254256Z   [PASS] real uImage sk_d840l-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 226472 B (headroom 35672 B)
+2026-12-31T05:30:37.8254938Z   [PASS] real uImage sk_d840l-zx279133-uboot2026.10-gd0bce4e.uimg: 246448 B (headroom 15696 B)
+2026-12-31T05:30:37.8255621Z   [PASS] real uImage sk_d840n-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 226376 B (headroom 35768 B)
+2026-12-31T05:30:37.8256303Z   [PASS] real uImage sk_d840n-zx279133-uboot2026.10-gd0bce4e.uimg: 246376 B (headroom 15768 B)
+2026-12-31T05:30:37.8256981Z   [PASS] real uImage sk_d841n-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 226416 B (headroom 35728 B)
+2026-12-31T05:30:37.8257731Z   [PASS] real uImage sk_d841n-zx279133-uboot2026.10-gd0bce4e.uimg: 246416 B (headroom 15728 B)
+2026-12-31T05:30:37.8258584Z   [PASS] real uImage sk_d847n-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 226448 B (headroom 35696 B)
+2026-12-31T05:30:37.8259263Z   [PASS] real uImage sk_d847n-zx279133-uboot2026.10-gd0bce4e.uimg: 246456 B (headroom 15688 B)
+2026-12-31T05:30:37.8259938Z   [PASS] real uImage sk_d849l-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 212824 B (headroom 49320 B)
+2026-12-31T05:30:37.8260609Z   [PASS] real uImage sk_d849l-zx279133-uboot2026.10-gd0bce4e.uimg: 232408 B (headroom 29736 B)
+2026-12-31T05:30:37.8261353Z   [PASS] real uImage sr1010-zx279133-uboot2026.10-gd0bce4e.uimg: 245928 B (headroom 16216 B)
+2026-12-31T05:30:37.8261935Z   [PASS] real uImage u-boot-zwrt-g7615.uimg: 243024 B (headroom 19120 B)
+2026-12-31T05:30:37.8262443Z   [PASS] real uImage u-boot-zwrt-g7615v2.uimg: 249272 B (headroom 12872 B)
+2026-12-31T05:30:37.8262946Z   [PASS] real uImage u-boot-zwrt-sg350h.uimg: 252224 B (headroom 9920 B)
+2026-12-31T05:30:37.8263591Z   [PASS] real uImage zte_hx5_fm1pro-zx279132-probe-ro-uboot2026.10-gd0bce4e.uimg: 216080 B (headroom 46064 B)
+2026-12-31T05:30:37.8264335Z   [PASS] real uImage zte_hx5_fm1pro-zx279132-uboot2026.10-gd0bce4e.uimg: 242976 B (headroom 19168 B)
+2026-12-31T05:30:37.8265040Z   [PASS] real uImage zx279132-zx279132-probe-ro-uboot2026.10-gd0bce4e.uimg: 214000 B (headroom 48144 B)
+2026-12-31T05:30:37.8265756Z   [PASS] real uImage zx279133-zx279133-probe-ro-uboot2026.10-gd0bce4e.uimg: 231648 B (headroom 30496 B)
+2026-12-31T05:30:37.8266439Z   [PASS] C single-binary installer host E2E tests (2m-512k/3m/G76P/uninstall/rollback/guards)
+2026-12-31T05:30:37.8267077Z   [PASS] C installer HX5-9saLite tail-slot E2E tests (check/flash/uninstall/rollback/guard)
+2026-12-31T05:30:37.8267644Z   [PASS] C installer PROBE-RO banner & action-gating E2E tests
+2026-12-31T05:30:37.8268157Z   [PASS] C installer SR1010 1 MiB (1m-sr1010) E2E tests (check/flash/idempotent/uninstall)
+2026-12-31T05:30:37.8268752Z   [PASS] C installer G7716V6 (3m-g7716v6) E2E tests (check/flash/blob-guard/uninstall)
+2026-12-31T05:30:37.8734984Z   [PASS] 2m-512k-early stitcher & C installer E2E tests (check/flash/255K-corrupt-slotAB-guard/uninstall)
+2026-12-31T05:30:37.8735987Z   [PASS] WebUI LZMA1 sync & FE->BE route/param contract (35 routes)
+2026-12-31T05:30:37.9410349Z Traceback (most recent call last):
+2026-12-31T05:30:37.9411913Z   File "/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot/tools/zwrt_zte/test_zwrt_uboot_host.py", line 585, in <module>
+2026-12-31T05:30:37.9413227Z     run_tests(sys.argv[1:])
+2026-12-31T05:30:37.9414438Z   File "/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot/tools/zwrt_zte/test_zwrt_uboot_host.py", line 528, in run_tests
+2026-12-31T05:30:37.9415697Z     assert denali_off == ["zte_sr1010_defconfig"], (
+2026-12-31T05:30:37.9416273Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-31T05:30:37.9421185Z AssertionError: Unexpected DENALI_NAND=n defconfigs: ['zte_cmdc_hx5_fm1pro_defconfig', 'zte_d849n_cm_defconfig', 'zte_d849n_cu_defconfig', 'zte_f7005mv3_defconfig', 'zte_f7005tv3_defconfig', 'zte_f7015mv3_defconfig', 'zte_f7015tv3_defconfig', 'zte_f7015uv3b_defconfig', 'zte_f7615mv30_defconfig', 'zte_f7615mv3_defconfig', 'zte_f7615tv3_4m_defconfig', 'zte_f7615uv3b_defconfig', 'zte_g100_defconfig', 'zte_g100s_17n3_defconfig', 'zte_g301_defconfig', 'zte_g7606v6_defconfig', 'zte_g7611v2_defconfig', 'zte_g7615_defconfig', 'zte_g7615a_defconfig', 'zte_g7615av5_defconfig', 'zte_g7615v2_defconfig', 'zte_g7715v5_defconfig', 'zte_g7716v6_defconfig', 'zte_sg651h_defconfig', 'zte_sg659hz_defconfig', 'zte_sk_d840l_defconfig', 'zte_sk_d840n_defconfig', 'zte_sk_d841n_defconfig', 'zte_sk_d847n_defconfig', 'zte_sk_d849l_defconfig', 'zte_sr1010_defconfig', 'zte_zte_hx5_fm1pro_defconfig']
+2026-12-31T05:30:37.9730891Z ##[error]Process completed with exit code 1.
+2026-12-31T05:30:37.9894835Z Post job cleanup.
+2026-12-31T05:30:38.0824076Z [command]/usr/bin/git version
+2026-12-31T05:30:38.0872874Z git version 2.56.1
+2026-12-31T05:30:38.0918132Z Temporarily overriding HOME='/home/runner/work/_temp/142d8a97-228f-4790-b58e-f1b0890f158f' before making global git config changes
+2026-12-31T05:30:38.0919727Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T05:30:38.0923911Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot
+2026-12-31T05:30:38.0966734Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T05:30:38.1028414Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T05:30:38.1372703Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T05:30:38.1411189Z http.https://github.com/.extraheader
+2026-12-31T05:30:38.1423160Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T05:30:38.1465834Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T05:30:38.1808409Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T05:30:38.1869746Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T05:30:38.2431684Z Post job cleanup.
+2026-12-31T05:30:38.3332814Z [command]/usr/bin/git version
+2026-12-31T05:30:38.3377024Z git version 2.56.1
+2026-12-31T05:30:38.3417074Z Temporarily overriding HOME='/home/runner/work/_temp/3aa8a9cc-99bb-4191-8277-fe1a9fc44f64' before making global git config changes
+2026-12-31T05:30:38.3418569Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T05:30:38.3422328Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE
+2026-12-31T05:30:38.3464605Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T05:30:38.3504590Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T05:30:38.3812170Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T05:30:38.3838444Z http.https://github.com/.extraheader
+2026-12-31T05:30:38.3855593Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T05:30:38.3899764Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T05:30:38.4182224Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T05:30:38.4241471Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T05:30:38.4671730Z Cleaning up orphan processes
+2026-12-31T05:30:38.5104389Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
