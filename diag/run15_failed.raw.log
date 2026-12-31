@@ -1,0 +1,416 @@
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	﻿2026-12-30T15:57:02.8906358Z Current runner version: '2.338.2'
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8924967Z ##[group]Runner Image Provisioner
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8925660Z Hosted Compute Agent
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8926104Z Version: 20261111.635
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8926637Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8927364Z Build Date: 2026-11-11T01:49:01Z
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8928070Z Worker ID: {962d016e-a8e2-4811-8ac0-1938248eb8d2}
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8928927Z Region: centralus
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8929477Z Cloud: Azure
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8930072Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8932221Z ##[group]Operating System
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8933033Z Ubuntu
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8933676Z 24.04.5
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8934291Z LTS
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8934901Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8935512Z ##[group]Runner Image
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8936176Z Image: ubuntu-24.04
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8936861Z Version: 20261129.29.1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8938163Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8939879Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8941984Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8943252Z ##[group]GITHUB_TOKEN Permissions
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8945944Z Actions: read
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8946637Z Contents: write
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8947252Z Metadata: read
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8947843Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8949941Z Secret source: Actions
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8951228Z Cache mode: write
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8952482Z Prepare workflow directory
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.9210190Z Prepare all required actions
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.9258533Z Getting action download info
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:03.3235579Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:03.4507664Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:03.8413194Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.0786929Z Uses: CarrolChen/AutoCompileUboot_ZTE/.github/workflows/build.yml@refs/heads/main (7eb211579044e3bf3d32c3e8dc65d924547114f0)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.0790172Z ##[group] Inputs
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.0790625Z   upstream_ref: main
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.0791364Z   boards_filter: 
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.0791809Z   shards: 4
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.0792444Z   publish_release: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.0792895Z   force_rebuild: false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.0793322Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.0793923Z Complete job name: 调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1389990Z ##[group]Run actions/checkout@v4
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1390931Z with:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1391403Z   repository: CarrolChen/AutoCompileUboot_ZTE
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1394590Z   token: ***
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1395062Z   ssh-strict: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1395456Z   ssh-user: git
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1395888Z   persist-credentials: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1396361Z   clean: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1396771Z   sparse-checkout-cone-mode: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1397267Z   fetch-depth: 1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1397656Z   fetch-tags: false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1398063Z   show-progress: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1398460Z   lfs: false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1398823Z   submodules: false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1399294Z   set-safe-directory: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1399743Z   allow-unsafe-pr-checkout: false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1400372Z env:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1400980Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1401534Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1402401Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1403073Z   APT_CACHE_VERSION: v1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1403520Z   CCACHE_SCHEMA_VERSION: v1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.1403952Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3640278Z Syncing repository: CarrolChen/AutoCompileUboot_ZTE
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3642416Z ##[group]Getting Git version info
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3643583Z Working directory is '/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE'
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3644899Z [command]/usr/bin/git version
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3704562Z git version 2.56.1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3714356Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3727760Z Temporarily overriding HOME='/home/runner/work/_temp/d56d74ba-6828-40be-8f4c-88e74b2c3d1b' before making global git config changes
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3729788Z Adding repository directory to the temporary git global config as a safe directory
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3733694Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3773472Z Deleting the contents of '/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE'
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3776748Z ##[group]Initializing the repository
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3780790Z [command]/usr/bin/git init /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3871662Z hint: Using 'master' as the name for the initial branch. This default branch name
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3872990Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3874067Z hint: to use in all of your new repositories, which will suppress this warning,
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3874892Z hint: call:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3875471Z hint:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3876316Z hint: 	git config --global init.defaultBranch <name>
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3877235Z hint:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3877940Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3879152Z hint: 'development'. The just-created branch can be renamed via this command:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3887247Z hint:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3888241Z hint: 	git branch -m <name>
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3889112Z hint:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3889854Z hint: Disable this message with "git config set advice.defaultBranchName false"
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3891440Z Initialized empty Git repository in /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/.git/
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3895078Z [command]/usr/bin/git remote add origin https://github.com/CarrolChen/AutoCompileUboot_ZTE
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3952752Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3954570Z ##[group]Disabling automatic garbage collection
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3955829Z [command]/usr/bin/git config --local gc.auto 0
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3982711Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3983460Z ##[group]Setting up auth
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.3984140Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.4010840Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.4321648Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.4342269Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.4493420Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.4517644Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.4657715Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.4688883Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.4689786Z ##[group]Fetching the repository
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.4698435Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7eb211579044e3bf3d32c3e8dc65d924547114f0:refs/remotes/origin/main
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8158976Z From https://github.com/CarrolChen/AutoCompileUboot_ZTE
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8160023Z  * [new ref]         7eb211579044e3bf3d32c3e8dc65d924547114f0 -> origin/main
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8162885Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8163854Z ##[group]Determining the checkout info
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8165202Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8171300Z [command]/usr/bin/git sparse-checkout disable
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8221503Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8245483Z ##[group]Checking out the ref
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8248490Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8312961Z Switched to a new branch 'main'
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8317227Z branch 'main' set up to track 'origin/main'.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8324305Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8351436Z [command]/usr/bin/git log -1 --format=%H
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8369495Z 7eb211579044e3bf3d32c3e8dc65d924547114f0
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8590985Z ##[group]Run actions/checkout@v4
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8591463Z with:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8591833Z   repository: fxfall/zwrt-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8592311Z   ref: e2a4aaec79fc50daead5d4cc9ce938ac64a5ce08
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8592836Z   path: upstream-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8593188Z   fetch-depth: 1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8595778Z   token: ***
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8596125Z   ssh-strict: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8596472Z   ssh-user: git
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8596859Z   persist-credentials: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8597230Z   clean: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8597623Z   sparse-checkout-cone-mode: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8598025Z   fetch-tags: false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8598376Z   show-progress: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8598734Z   lfs: false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8599068Z   submodules: false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8599458Z   set-safe-directory: true
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8599854Z   allow-unsafe-pr-checkout: false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8600236Z env:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8600885Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8601361Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8602067Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8602675Z   APT_CACHE_VERSION: v1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8603053Z   CCACHE_SCHEMA_VERSION: v1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.8603471Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9205172Z Syncing repository: fxfall/zwrt-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9213995Z ##[group]Getting Git version info
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9215190Z Working directory is '/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot'
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9240347Z [command]/usr/bin/git version
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9268368Z git version 2.56.1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9298116Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9307899Z Temporarily overriding HOME='/home/runner/work/_temp/cb954c9d-3aac-46e7-b4b3-1680fc7edb39' before making global git config changes
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9309804Z Adding repository directory to the temporary git global config as a safe directory
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9312437Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9366044Z ##[group]Initializing the repository
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9369995Z [command]/usr/bin/git init /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9426913Z hint: Using 'master' as the name for the initial branch. This default branch name
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9432548Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9434253Z hint: to use in all of your new repositories, which will suppress this warning,
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9435316Z hint: call:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9435767Z hint:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9436195Z hint: 	git config --global init.defaultBranch <name>
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9436667Z hint:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9437132Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9437881Z hint: 'development'. The just-created branch can be renamed via this command:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9438427Z hint:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9438767Z hint: 	git branch -m <name>
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9439295Z hint:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9439860Z hint: Disable this message with "git config set advice.defaultBranchName false"
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9441061Z Initialized empty Git repository in /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot/.git/
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9442614Z [command]/usr/bin/git remote add origin https://github.com/fxfall/zwrt-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9473876Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9474775Z ##[group]Disabling automatic garbage collection
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9475464Z [command]/usr/bin/git config --local gc.auto 0
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9499885Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9501104Z ##[group]Setting up auth
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9504847Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9549047Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9790276Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:04.9821672Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:05.0008561Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:05.0035979Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:05.0184287Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:05.0215741Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:05.0216526Z ##[group]Fetching the repository
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:05.0222322Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin e2a4aaec79fc50daead5d4cc9ce938ac64a5ce08
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:07.2573921Z From https://github.com/fxfall/zwrt-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:07.2575466Z  * branch              e2a4aaec79fc50daead5d4cc9ce938ac64a5ce08 -> FETCH_HEAD
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:07.2577687Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:07.2578340Z ##[group]Determining the checkout info
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:07.2579417Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:07.2586097Z [command]/usr/bin/git sparse-checkout disable
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:07.2628909Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:07.2656488Z ##[group]Checking out the ref
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:07.2659480Z [command]/usr/bin/git checkout --progress --force e2a4aaec79fc50daead5d4cc9ce938ac64a5ce08
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.2880973Z Updating files:  89% (34621/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.3080482Z Updating files:  90% (34643/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.4605722Z Updating files:  91% (35028/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.4784882Z Updating files:  92% (35413/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.4859404Z Updating files:  93% (35798/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.5225492Z Updating files:  94% (36183/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.5548175Z Updating files:  95% (36568/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.5668920Z Updating files:  96% (36953/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.5788717Z Updating files:  97% (37338/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.5838535Z Updating files:  98% (37723/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6008971Z Updating files:  99% (38108/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6009787Z Updating files: 100% (38492/38492)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6239459Z Updating files: 100% (38492/38492), done.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6239990Z Note: switching to 'e2a4aaec79fc50daead5d4cc9ce938ac64a5ce08'.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6240344Z 
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6252024Z You are in 'detached HEAD' state. You can look around, make experimental
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6252796Z changes and commit them, and you can discard any commits you make in this
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6253325Z state without impacting any branches by switching back to a branch.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6253754Z 
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6253948Z If you want to create a new branch to retain commits you create, you may
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6255161Z do so (now or later) by using -c with the switch command. Example:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6255469Z 
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6255713Z   git switch -c <new-branch-name>
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6255897Z 
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6256153Z Or undo this operation with:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6256362Z 
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6256486Z   git switch -
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6256636Z 
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6256896Z Turn off this advice by setting config variable advice.detachedHead to false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6257212Z 
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6257514Z HEAD is now at e2a4aaec fix(zx27913x): isolate external MDIO0 pads on internal-GEPHY-only ZX279133 boards
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6268297Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6303504Z [command]/usr/bin/git log -1 --format=%H
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6323934Z e2a4aaec79fc50daead5d4cc9ce938ac64a5ce08
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6458622Z ##[group]Run actions/download-artifact@v4
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6458927Z with:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6459151Z   path: downloaded-artifacts
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6459415Z   merge-multiple: false
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6459694Z   repository: CarrolChen/AutoCompileUboot_ZTE
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6459967Z   run-id: 52784851559
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6460628Z env:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6461131Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6461427Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6461869Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6462257Z   APT_CACHE_VERSION: v1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6462491Z   CCACHE_SCHEMA_VERSION: v1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.6462728Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.7731113Z (node:2167) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.7732078Z (Use `node --trace-deprecation ...` to show where the warning was created)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.9710940Z Found 6 artifact(s)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.9711952Z No input name, artifact-ids or pattern filtered specified, downloading all artifacts
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.9722038Z An extra directory with the artifact name will be created for each download
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.9722812Z Preparing to download the following artifacts:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.9723534Z - shard-out-3 (ID: 18256275701, Size: 4354758, Expected Digest: sha256:7fa61aa82c6820b893f3b119550324995f10bc5357c9d77c3b4857d9afa10049)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.9724396Z - shard-out-2 (ID: 18256070706, Size: 6716210, Expected Digest: sha256:4ecbff190935e8ccd962cfaf85f9025bd65271e1d24d0c4a6e035a033aa0dda1)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.9725200Z - build-metadata (ID: 18255387255, Size: 2645, Expected Digest: sha256:e0bf0e04c90444d6bd090b0c12fa2d11c39ff50209a5e2a35055359e4e913a5f)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.9726053Z - shard-out-1 (ID: 18254982706, Size: 5104812, Expected Digest: sha256:131fdc18e8e6864f853489514bd20393e794c1894387b6ab317b455a19af1461)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.9726932Z - zwrt-bootctl (ID: 18254252969, Size: 47306, Expected Digest: sha256:24c3e1b38c30e25dfca92200c3af869f1fbaa0300c07ea8beb94d2c59e6d9dc9)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:08.9727776Z - shard-out-4 (ID: 18253934065, Size: 2742959, Expected Digest: sha256:336ae30f54436444af5914d81988bf471385bf01a6f49454429ab3b71a1f8116)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.1655775Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/07c7b5d5-a680-8798-8b23-849b2ba5dafd/workflow-job-run-c2b2cb99-854c-590b-8b9b-af5d883df70e/artifacts/247964d2887a55a2ca33d9d55812b08ec5d8ca37b6831f28f377117ae3cf0fda.zip
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.1656923Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/shard-out-3
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.2289444Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/07c7b5d5-a680-8798-8b23-849b2ba5dafd/workflow-job-run-7a74f7dc-45bb-59d0-8045-5a62f3e28413/artifacts/22fd83ff2b35bd91b4e29b2e0fb479529f0171cae588d1f4f2d24431cc8defc2.zip
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.2290883Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/shard-out-4
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.2453268Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/07c7b5d5-a680-8798-8b23-849b2ba5dafd/workflow-job-run-2409fb4a-aec1-543b-b5a4-01fc412e60d2/artifacts/fd39739d4d443ce4d97a536b437df6d82e994f46a47d3263a40cd9168b0990a4.zip
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.2454350Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/shard-out-2
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.2489444Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/07c7b5d5-a680-8798-8b23-849b2ba5dafd/workflow-job-run-7ace5bc6-f73f-5b6c-8ed0-becd651d16e4/artifacts/e02223165323aee7214b2a81596a531c8b0e7e59fca55ad0b2b81a955d58f361.zip
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.2490813Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/shard-out-1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.2602670Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/07c7b5d5-a680-8798-8b23-849b2ba5dafd/workflow-job-run-3e765e2a-c29e-55d9-bab1-82b5f2a41176/artifacts/0777ce70b01850eb6a4bc97022d3e10511c86ff3d3cac835b58f26eece56dc19.zip
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.2603948Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/zwrt-bootctl
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.2647888Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/07c7b5d5-a680-8798-8b23-849b2ba5dafd/workflow-job-run-3e765e2a-c29e-55d9-bab1-82b5f2a41176/artifacts/949b1501f626f1b04349f41b84a13c0e6dded29384bdaa93d668368140550481.zip
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.2649007Z Starting download of artifact to: /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/downloaded-artifacts/build-metadata
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.3702080Z (node:2167) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.4138388Z SHA256 digest of downloaded artifact is e0bf0e04c90444d6bd090b0c12fa2d11c39ff50209a5e2a35055359e4e913a5f
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.4139017Z Artifact download completed successfully.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.4384630Z SHA256 digest of downloaded artifact is 24c3e1b38c30e25dfca92200c3af869f1fbaa0300c07ea8beb94d2c59e6d9dc9
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.4385142Z Artifact download completed successfully.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.6590004Z SHA256 digest of downloaded artifact is 336ae30f54436444af5914d81988bf471385bf01a6f49454429ab3b71a1f8116
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.6590988Z Artifact download completed successfully.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.6897026Z SHA256 digest of downloaded artifact is 7fa61aa82c6820b893f3b119550324995f10bc5357c9d77c3b4857d9afa10049
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.6897644Z Artifact download completed successfully.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8127541Z SHA256 digest of downloaded artifact is 4ecbff190935e8ccd962cfaf85f9025bd65271e1d24d0c4a6e035a033aa0dda1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8128314Z Artifact download completed successfully.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8188027Z SHA256 digest of downloaded artifact is 131fdc18e8e6864f853489514bd20393e794c1894387b6ab317b455a19af1461
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8188651Z Artifact download completed successfully.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8189199Z Total of 6 artifact(s) downloaded
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8194524Z Download artifact has finished successfully
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8361418Z ##[group]Run bash scripts/verify_and_package.sh \
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8361987Z ^[[36;1mbash scripts/verify_and_package.sh \^[[0m
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8362365Z ^[[36;1m  --uboot-root upstream-uboot \^[[0m
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8362720Z ^[[36;1m  --artifacts-dir downloaded-artifacts \^[[0m
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8363084Z ^[[36;1m  --release-dir release-out \^[[0m
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8363495Z ^[[36;1m  --upstream-sha "e2a4aaec79fc50daead5d4cc9ce938ac64a5ce08" \^[[0m
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8363894Z ^[[36;1m  --upstream-short "e2a4aae" \^[[0m
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8364225Z ^[[36;1m  --release-tag "v2026.10-ge2a4aae" \^[[0m
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8364790Z ^[[36;1m  --manifest downloaded-artifacts/build-metadata/manifest.json^[[0m
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8394142Z shell: /usr/bin/bash -e {0}
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8394535Z env:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8394813Z   UPSTREAM_REPO: fxfall/zwrt-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8395173Z   TOOLCHAIN_NAME: aarch64--musl--stable-2025.08-1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8395726Z   TOOLCHAIN_SHA256: defba831ffa1175236f137069333e21ed46d4d19feb5080a90cf248b6fc2cb08
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8396174Z   APT_CACHE_VERSION: v1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8396459Z   CCACHE_SCHEMA_VERSION: v1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:09.8396751Z ##[endgroup]
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:10.0153988Z [verify] Collected 69 .uimg files, 34 installers, 69 symbol maps.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:10.2306821Z [verify] Applied upstream host-test hotfix: PROBE-RO fixture now uses generated uimg.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:10.2307682Z [verify] Running upstream host regression test suite (test_zwrt_uboot_host.py)...
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5150521Z   [PASS] real uImage cmdc_hx5_fm1pro-zx279132-probe-ro-uboot2026.10-ge2a4aae.uimg: 223448 B (headroom 38696 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5151512Z   [PASS] real uImage cmdc_hx5_fm1pro-zx279132-uboot2026.10-ge2a4aae.uimg: 246984 B (headroom 15160 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5152370Z   [PASS] real uImage d849n_cu-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 233856 B (headroom 28288 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5153141Z   [PASS] real uImage d849n_cu-zx279133-uboot2026.10-ge2a4aae.uimg: 256152 B (headroom 5992 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5153904Z   [PASS] real uImage dcmg150-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 239760 B (headroom 22384 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5154878Z   [PASS] real uImage dcmg150-zx279133-uboot2026.10-ge2a4aae.uimg: 256896 B (headroom 5248 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5155725Z   [PASS] real uImage f7005mv3-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 231536 B (headroom 30608 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5156442Z   [PASS] real uImage f7005mv3-zx279133-uboot2026.10-ge2a4aae.uimg: 253912 B (headroom 8232 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5157169Z   [PASS] real uImage f7005tv3-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 231080 B (headroom 31064 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5157905Z   [PASS] real uImage f7005tv3-zx279133-uboot2026.10-ge2a4aae.uimg: 253432 B (headroom 8712 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5158627Z   [PASS] real uImage f7015mv3-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 230968 B (headroom 31176 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5159326Z   [PASS] real uImage f7015mv3-zx279133-uboot2026.10-ge2a4aae.uimg: 253344 B (headroom 8800 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5160114Z   [PASS] real uImage f7015tv3-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 230824 B (headroom 31320 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5161103Z   [PASS] real uImage f7015tv3-zx279133-uboot2026.10-ge2a4aae.uimg: 253224 B (headroom 8920 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5161932Z   [PASS] real uImage f7015uv3b-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 231008 B (headroom 31136 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5162648Z   [PASS] real uImage f7015uv3b-zx279133-uboot2026.10-ge2a4aae.uimg: 253392 B (headroom 8752 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5163375Z   [PASS] real uImage f7615mv3-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 231072 B (headroom 31072 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5164225Z   [PASS] real uImage f7615mv3-zx279133-uboot2026.10-ge2a4aae.uimg: 253448 B (headroom 8696 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5165011Z   [PASS] real uImage f7615mv30-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 231776 B (headroom 30368 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5166022Z   [PASS] real uImage f7615mv30-zx279133-uboot2026.10-ge2a4aae.uimg: 254088 B (headroom 8056 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5166867Z   [PASS] real uImage f7615uv3b-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 230976 B (headroom 31168 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5167666Z   [PASS] real uImage f7615uv3b-zx279133-uboot2026.10-ge2a4aae.uimg: 253352 B (headroom 8792 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5168442Z   [PASS] real uImage fxm6000-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 239784 B (headroom 22360 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5169134Z   [PASS] real uImage fxm6000-zx279133-uboot2026.10-ge2a4aae.uimg: 256920 B (headroom 5224 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5169891Z   [PASS] real uImage g100-zx279132-probe-ro-uboot2026.10-ge2a4aae.uimg: 221968 B (headroom 40176 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5170979Z   [PASS] real uImage g100-zx279132-uboot2026.10-ge2a4aae.uimg: 245272 B (headroom 16872 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5171854Z   [PASS] real uImage g100s_17n3-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 235752 B (headroom 26392 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5172654Z   [PASS] real uImage g100s_17n3-zx279133-uboot2026.10-ge2a4aae.uimg: 257864 B (headroom 4280 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5173476Z   [PASS] real uImage g301-zx279132-probe-ro-uboot2026.10-ge2a4aae.uimg: 223032 B (headroom 39112 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5174215Z   [PASS] real uImage g301-zx279132-uboot2026.10-ge2a4aae.uimg: 246424 B (headroom 15720 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5174981Z   [PASS] real uImage g7606v6-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 237096 B (headroom 25048 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5175728Z   [PASS] real uImage g7606v6-zx279133-uboot2026.10-ge2a4aae.uimg: 259344 B (headroom 2800 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5176564Z   [PASS] real uImage g7611v2-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 217808 B (headroom 44336 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5177404Z   [PASS] real uImage g7611v2-zx279133-uboot2026.10-ge2a4aae.uimg: 239256 B (headroom 22888 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5178233Z   [PASS] real uImage g7615-zx279132-probe-ro-uboot2026.10-ge2a4aae.uimg: 223432 B (headroom 38712 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5179043Z   [PASS] real uImage g7615-zx279132-uboot2026.10-ge2a4aae.uimg: 246976 B (headroom 15168 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5179889Z   [PASS] real uImage g7615a-zx279132-probe-ro-uboot2026.10-ge2a4aae.uimg: 223176 B (headroom 38968 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5180871Z   [PASS] real uImage g7615a-zx279132-uboot2026.10-ge2a4aae.uimg: 246688 B (headroom 15456 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5181714Z   [PASS] real uImage g7615av5-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 237648 B (headroom 24496 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5182505Z   [PASS] real uImage g7615av5-zx279133-uboot2026.10-ge2a4aae.uimg: 259880 B (headroom 2264 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5183280Z   [PASS] real uImage g7615v2-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 237008 B (headroom 25136 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5184073Z   [PASS] real uImage g7615v2-zx279133-uboot2026.10-ge2a4aae.uimg: 259256 B (headroom 2888 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5185404Z   [PASS] real uImage g7715v5-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 237456 B (headroom 24688 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5185984Z   [PASS] real uImage g7715v5-zx279133-uboot2026.10-ge2a4aae.uimg: 259712 B (headroom 2432 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5186551Z   [PASS] real uImage hx5_9salite-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 233824 B (headroom 28320 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5187113Z   [PASS] real uImage hx5_9salite-zx279133-uboot2026.10-ge2a4aae.uimg: 256136 B (headroom 6008 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5187927Z   [PASS] real uImage ruijie_t60g-zx279131-probe-ro-uboot2026.10-ge2a4aae.uimg: 221984 B (headroom 40160 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5188580Z   [PASS] real uImage ruijie_t60g-zx279131-uboot2026.10-ge2a4aae.uimg: 244872 B (headroom 17272 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5189128Z   [PASS] real uImage sg350h-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 233664 B (headroom 28480 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5189736Z   [PASS] real uImage sg350h-zx279133-uboot2026.10-ge2a4aae.uimg: 255968 B (headroom 6176 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5190348Z   [PASS] real uImage sg651h-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 233792 B (headroom 28352 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5191232Z   [PASS] real uImage sg651h-zx279133-uboot2026.10-ge2a4aae.uimg: 256144 B (headroom 6000 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5191787Z   [PASS] real uImage sg659hz-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 233992 B (headroom 28152 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5192431Z   [PASS] real uImage sg659hz-zx279133-uboot2026.10-ge2a4aae.uimg: 256328 B (headroom 5816 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5193213Z   [PASS] real uImage sk_d840l-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 233928 B (headroom 28216 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5194002Z   [PASS] real uImage sk_d840l-zx279133-uboot2026.10-ge2a4aae.uimg: 256248 B (headroom 5896 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5194581Z   [PASS] real uImage sk_d840n-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 233832 B (headroom 28312 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5195212Z   [PASS] real uImage sk_d840n-zx279133-uboot2026.10-ge2a4aae.uimg: 256184 B (headroom 5960 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5195780Z   [PASS] real uImage sk_d841n-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 233872 B (headroom 28272 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5196531Z   [PASS] real uImage sk_d841n-zx279133-uboot2026.10-ge2a4aae.uimg: 256224 B (headroom 5920 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5197328Z   [PASS] real uImage sk_d847n-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 233912 B (headroom 28232 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5198096Z   [PASS] real uImage sk_d847n-zx279133-uboot2026.10-ge2a4aae.uimg: 256272 B (headroom 5872 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5198867Z   [PASS] real uImage sk_d849l-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 219952 B (headroom 42192 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5199638Z   [PASS] real uImage sk_d849l-zx279133-uboot2026.10-ge2a4aae.uimg: 241928 B (headroom 20216 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5200385Z   [PASS] real uImage sr1010-zx279133-uboot2026.10-ge2a4aae.uimg: 250296 B (headroom 11848 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5201420Z   [PASS] real uImage u-boot-zwrt-g7615.uimg: 246976 B (headroom 15168 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5202110Z   [PASS] real uImage u-boot-zwrt-g7615v2.uimg: 259256 B (headroom 2888 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5202682Z   [PASS] real uImage u-boot-zwrt-sg350h.uimg: 255968 B (headroom 6176 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5203452Z   [PASS] real uImage zte_hx5_fm1pro-zx279132-probe-ro-uboot2026.10-ge2a4aae.uimg: 223496 B (headroom 38648 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5204336Z   [PASS] real uImage zte_hx5_fm1pro-zx279132-uboot2026.10-ge2a4aae.uimg: 246928 B (headroom 15216 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5205200Z   [PASS] real uImage zx279132-zx279132-probe-ro-uboot2026.10-ge2a4aae.uimg: 221432 B (headroom 40712 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5205966Z   [PASS] real uImage zx279133-zx279133-probe-ro-uboot2026.10-ge2a4aae.uimg: 239272 B (headroom 22872 B)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5206864Z   [PASS] C single-binary installer host E2E tests (2m-512k/3m/G76P/uninstall/rollback/guards)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5207629Z   [PASS] C installer HX5-9saLite tail-slot E2E tests (check/flash/uninstall/rollback/guard)
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5208373Z   [PASS] C installer PROBE-RO banner & action-gating E2E tests
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5651522Z Traceback (most recent call last):
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5652432Z   File "/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot/tools/zwrt_zte/test_zwrt_uboot_host.py", line 448, in <module>
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5653109Z     run_tests(sys.argv[1:])
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5653743Z   File "/home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot/tools/zwrt_zte/test_zwrt_uboot_host.py", line 349, in run_tests
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5654310Z     "--compat", "zte,sr1010", f_uimg, inst_sr],
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5656491Z                               ^^^^^^
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5656934Z NameError: name 'f_uimg' is not defined. Did you mean: 'uimg'?
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5865282Z ##[error]Process completed with exit code 1.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5985425Z Post job cleanup.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.6608225Z [command]/usr/bin/git version
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.6636247Z git version 2.56.1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.6662663Z Temporarily overriding HOME='/home/runner/work/_temp/97282924-c1bc-45d9-b559-1f7dffab11c9' before making global git config changes
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.6663734Z Adding repository directory to the temporary git global config as a safe directory
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.6667076Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE/upstream-uboot
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.6694638Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.6718141Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.6932932Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.6985804Z http.https://github.com/.extraheader
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.6993548Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.7012968Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.7225922Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.7257262Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.7554580Z Post job cleanup.
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8149951Z [command]/usr/bin/git version
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8176903Z git version 2.56.1
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8202806Z Temporarily overriding HOME='/home/runner/work/_temp/3ae07013-74bf-4f79-bac3-1486139d0081' before making global git config changes
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8204348Z Adding repository directory to the temporary git global config as a safe directory
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8205481Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileUboot_ZTE/AutoCompileUboot_ZTE
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8230083Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8253734Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8408706Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8425816Z http.https://github.com/.extraheader
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8473386Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8498576Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8672418Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8697736Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.8976883Z Cleaning up orphan processes
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.9228975Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

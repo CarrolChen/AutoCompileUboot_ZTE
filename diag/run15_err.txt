@@ -1,0 +1,4 @@
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:02.8943252Z ##[group]GITHUB_TOKEN Permissions
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5651522Z Traceback (most recent call last):
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5656934Z NameError: name 'f_uimg' is not defined. Did you mean: 'uimg'?
+调用 U-Boot 分片构建并发布 / Verify, Package & Publish Release	UNKNOWN STEP	2026-12-30T15:57:22.5865282Z ##[error]Process completed with exit code 1.
