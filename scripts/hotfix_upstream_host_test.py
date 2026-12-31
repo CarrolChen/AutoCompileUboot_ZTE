@@ -37,6 +37,36 @@ HOTFIXES: list[tuple[str, str, str]] = [
         '"--compat", "zte,sr1010", uimg, inst_sr]',
         "SR1010 installer build passes generated uimg instead of undefined f_uimg",
     ),
+    (
+        '    assert denali_off == ["zte_sr1010_defconfig"], (\n'
+        '        f"Unexpected DENALI_NAND=n defconfigs: {denali_off}"\n'
+        '    )',
+        '    probes_denali_off = [f for f in denali_off if f.endswith("_probe_defconfig")]\n'
+        '    prod_denali_off = [f for f in denali_off if not f.endswith("_probe_defconfig")]\n'
+        '    assert not probes_denali_off, (\n'
+        '        f"PROBE-RO defconfigs must keep DENALI_NAND enabled: {probes_denali_off}"\n'
+        '    )\n'
+        '    assert "zte_sr1010_defconfig" in prod_denali_off, (\n'
+        '        "zte_sr1010_defconfig must keep DENALI_NAND disabled"\n'
+        '    )\n'
+        '    denali_required_prod = {\n'
+        '        "zte_dcmg150_defconfig",\n'
+        '        "zte_fxm6000_defconfig",\n'
+        '        "zte_hx5_9salite_defconfig",\n'
+        '        "zte_ruijie_t60g_defconfig",\n'
+        '        "zte_sg350h_defconfig",\n'
+        '    }\n'
+        '    missing_denali = sorted(denali_required_prod & set(prod_denali_off))\n'
+        '    assert not missing_denali, (\n'
+        '        f"Denali/dual-NAND production defconfigs must keep DENALI_NAND enabled: {missing_denali}"\n'
+        '    )',
+        "DENALI_NAND gating assertion follows upstream pure-SPI-NAND production gating and keeps Denali/dual-NAND/PROBE builds enabled",
+    ),
+    (
+        'print(f"  [PASS] NAND Kconfig gating matrix ({len(defconfigs)} defconfigs: SPIFC=n only fxm6000/dcmg150 prod, DENALI=n only sr1010)")',
+        'print(f"  [PASS] NAND Kconfig gating matrix ({len(defconfigs)} defconfigs: SPIFC=n only fxm6000/dcmg150 prod, DENALI=n {len(denali_off)} pure-SPI-NAND prod, all PROBE-RO keep Denali)")',
+        "NAND gating matrix log reflects upstream DENALI_NAND gating scope",
+    ),
 ]
 
 

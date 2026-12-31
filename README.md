@@ -104,7 +104,7 @@
 
 - 汇集全部产物，校验 `.uimg` 数量与 `manifest.total_targets` 一致。
 - 校验所有安装器与 `zwrt-bootctl-linux-arm64` 为静态链接的 `ARM aarch64` ELF。
-- 运行上游 `tools/zwrt_zte/test_zwrt_uboot_host.py` 宿主回归测试（含 C 安装器 E2E 仿真）；执行前由 `scripts/hotfix_upstream_host_test.py` 做幂等兼容热修（`dummy` / `f_uimg` → 已生成的 `uimg`）与标准库静态未定义变量预检，确保上游测试脚本的变量笔误不会以 `NameError` 形式阻断打包与发布。
+- 运行上游 `tools/zwrt_zte/test_zwrt_uboot_host.py` 宿主回归测试（含 C 安装器 E2E 仿真）；执行前由 `scripts/hotfix_upstream_host_test.py` 做幂等兼容热修（`dummy` / `f_uimg` → 已生成的 `uimg`；按上游 DTS 驱动的 NAND gating 规则校正 DENALI_NAND 断言）与标准库静态未定义变量预检，确保上游测试脚本的笔误或过时断言不会以 `NameError`/`AssertionError` 形式阻断打包与发布。
 - 生成发布资产：
   - 按机型散文件：全部 `.uimg`、全部 `zwrt-uboot-install-*`、`zwrt-bootctl-linux-arm64`
   - `zwrt-uboot-all-installers-g<rev>.tar.gz`（全部安装器）
@@ -262,6 +262,7 @@ AutoCompileUboot_ZTE/
 - **`Deploy Pages Portal` 在 `Configure Pages` 步骤失败**：仓库尚未开启 Pages，按「首次启用」第 2 步选择 GitHub Actions 后重跑即可。
 - **`Sync` 显示跳过**：说明最新 Release tag 已包含上游最新提交（`-g<短SHA7>` 匹配），属正常行为。
 - **`Verify, Package & Publish Release` 报 `NameError`（如 `dummy`、`f_uimg`）**：上游 `test_zwrt_uboot_host.py` 的 PROBE-RO / SR1010 用例误用未定义变量名；`scripts/hotfix_upstream_host_test.py` 会在执行宿主测试前自动完成已知热修（统一改用已生成的 `uimg`），并用标准库 `symtable` 做未定义全局变量预检；若上游出现新的变量笔误，会在打包阶段直接给出明确的未定义变量列表，按提示补充窄范围热修后推送即可。
+- **`Verify, Package & Publish Release` 报 `AssertionError: Unexpected DENALI_NAND=n defconfigs`**：上游 `d0bce4e` 起按 DTS 对纯 SPI-NAND 正式版关闭 DENALI_NAND，但宿主测试仍只允许 `zte_sr1010_defconfig` 关闭；`scripts/hotfix_upstream_host_test.py` 已增加幂等热修，校验 PROBE-RO 与 Denali/双 NAND 正式版保持 `DENALI_NAND=y`，并允许纯 SPI-NAND 正式版关闭 `DENALI_NAND`。
 - **`Deploy Pages Portal` 失败或被跳过**：若 `Verify, Package & Publish Release` 失败，Release 不会发布，门户部署会因 `workflow_run` 条件被跳过；先修复前置构建失败，门户会在成功构建后自动重建。
 - **手动构建跑了但没有新 Release**：对应上游提交已有正式 Release，且未勾选 `force_rebuild` 或填写 `boards_filter`；此时仅执行验证构建。
 - **某目标在 256 KiB 门禁失败**：说明该目标 `.uimg` 超过上游双槽上限，需要上游缩减体积或调整配置，构建会直接失败阻止发布。
