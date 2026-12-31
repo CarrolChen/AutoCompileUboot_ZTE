@@ -1,0 +1,50 @@
+name: Diag Run15 Log
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [diag/run15-log]
+    paths:
+      - '.github/workflows/diag-run15-log.yml'
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: diag/run15-log
+      - name: Download and extract failed logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p diag
+          gh run view 52784851559 --repo CarrolChen/AutoCompileUboot_ZTE --json name,displayTitle,status,conclusion,headSha,jobs > diag/run15_jobs.json || true
+          gh run view 52784851559 --repo CarrolChen/AutoCompileUboot_ZTE --log-failed > diag/run15_failed.raw.log || true
+          wc -c diag/run15_failed.raw.log > diag/run15_size.txt || true
+          python3 - <<'PY'
+          import re
+          p='diag/run15_failed.raw.log'
+          data=open(p,encoding='utf-8',errors='replace').read()
+          lines=data.splitlines()
+          with open('diag/run15_tail.txt','w',encoding='utf-8') as f:
+              f.write('\n'.join(lines[-400:])+'\n')
+          pat=re.compile(r'error|Error|ERROR|fatal|Fatal|FAIL|failed|Traceback|Exception|not found|No such|Permission|denied|exit code', re.I)
+          picked=[l for l in lines if pat.search(l)]
+          with open('diag/run15_err.txt','w',encoding='utf-8') as f:
+              f.write('\n'.join(picked[-600:])+'\n')
+          print('total lines',len(lines),'picked',len(picked))
+          PY
+          ls -la diag
+      - name: Commit diagnostics
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add diag/run15_* || true
+          git commit -m "diag: capture run 15 failed logs" || true
+          git push origin diag/run15-log || true
