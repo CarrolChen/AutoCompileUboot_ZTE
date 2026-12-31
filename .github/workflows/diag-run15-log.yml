@@ -24,19 +24,19 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p diag
-          gh run view 52882298811 --repo CarrolChen/AutoCompileUboot_ZTE --log-failed > diag/apply2_failed.raw.log || true
-          wc -c diag/apply2_failed.raw.log > diag/apply2_size.txt || true
+          gh run view 52882681056 --repo CarrolChen/AutoCompileUboot_ZTE --log-failed > diag/apply3_failed.raw.log || true
+          wc -c diag/apply3_failed.raw.log > diag/apply3_size.txt || true
           python3 - <<'PY'
-          p='diag/apply2_failed.raw.log'
+          p='diag/apply3_failed.raw.log'
           data=open(p,encoding='utf-8',errors='replace').read()
           lines=data.splitlines()
-          with open('diag/apply2_tail.txt','w',encoding='utf-8') as f:
-              f.write('\n'.join(lines[-200:])+'\n')
+          with open('diag/apply3_tail.txt','w',encoding='utf-8') as f:
+              f.write('\n'.join(lines[-120:])+'\n')
           PY
       - name: Commit diagnostics
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add diag/apply2_* || true
-          git commit -m "diag: capture apply workflow failed log" || true
+          git add diag/apply3_* || true
+          git commit -m "diag: capture apply workflow run 3 failed log" || true
           git push origin diag/run15-log || true
