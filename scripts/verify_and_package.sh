@@ -91,26 +91,15 @@ for board in sg350h g7615v2 g7615; do
   fi
 done
 
-# Upstream host regression test compatibility hotfix:
-# test_zwrt_uboot_host.py section 5d builds a PROBE-RO fixture with
-# `open(f_probe_uimg, "wb").write(dummy)` while the generated image variable is
-# named `uimg`; patch the pinned checkout in place so the full suite can run.
+# Upstream host regression test compatibility hotfix + static preflight:
+# - Applies narrowly-scoped, idempotent fixes for known upstream test typos
+#   (undefined `dummy` / `f_uimg`; see scripts/hotfix_upstream_host_test.py).
+# - Runs a stdlib-only undefined-global-name check before executing the suite,
+#   so upstream script regressions fail with a clear message instead of a
+#   NameError halfway through packaging.
 HOST_TEST_PY="${UBOOT_ROOT}/tools/zwrt_zte/test_zwrt_uboot_host.py"
-if [[ -f "${HOST_TEST_PY}" ]] && grep -Fq 'open(f_probe_uimg, "wb").write(dummy)' "${HOST_TEST_PY}"; then
-  python3 - "${HOST_TEST_PY}" <<'PY'
-from pathlib import Path
-import sys
-
-path = Path(sys.argv[1])
-text = path.read_text(encoding="utf-8")
-old = 'open(f_probe_uimg, "wb").write(dummy)'
-new = 'open(f_probe_uimg, "wb").write(uimg)'
-if text.count(old) != 1:
-    raise SystemExit(f"unexpected occurrence count for upstream test hotfix: {text.count(old)}")
-path.write_text(text.replace(old, new), encoding="utf-8")
-PY
-  echo "[verify] Applied upstream host-test hotfix: PROBE-RO fixture now uses generated uimg."
-fi
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+python3 "${SCRIPT_DIR}/hotfix_upstream_host_test.py" --uboot-root "${UBOOT_ROOT}"
 
 echo "[verify] Running upstream host regression test suite (test_zwrt_uboot_host.py)..."
 python3 "${HOST_TEST_PY}" "${STAGE_DIR}/test_uimgs/"*.uimg

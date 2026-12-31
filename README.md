@@ -104,7 +104,7 @@
 
 - 汇集全部产物，校验 `.uimg` 数量与 `manifest.total_targets` 一致。
 - 校验所有安装器与 `zwrt-bootctl-linux-arm64` 为静态链接的 `ARM aarch64` ELF。
-- 运行上游 `tools/zwrt_zte/test_zwrt_uboot_host.py` 宿主回归测试（含 C 安装器 E2E 仿真）；执行前对检出的上游脚本做幂等兼容热修：若 5d PROBE-RO 用例仍写 `write(dummy)`，自动改为写已生成的 `uimg`，避免 `NameError` 阻断发布。
+- 运行上游 `tools/zwrt_zte/test_zwrt_uboot_host.py` 宿主回归测试（含 C 安装器 E2E 仿真）；执行前由 `scripts/hotfix_upstream_host_test.py` 做幂等兼容热修（`dummy` / `f_uimg` → 已生成的 `uimg`）与标准库静态未定义变量预检，确保上游测试脚本的变量笔误不会以 `NameError` 形式阻断打包与发布。
 - 生成发布资产：
   - 按机型散文件：全部 `.uimg`、全部 `zwrt-uboot-install-*`、`zwrt-bootctl-linux-arm64`
   - `zwrt-uboot-all-installers-g<rev>.tar.gz`（全部安装器）
@@ -261,7 +261,8 @@ AutoCompileUboot_ZTE/
 
 - **`Deploy Pages Portal` 在 `Configure Pages` 步骤失败**：仓库尚未开启 Pages，按「首次启用」第 2 步选择 GitHub Actions 后重跑即可。
 - **`Sync` 显示跳过**：说明最新 Release tag 已包含上游最新提交（`-g<短SHA7>` 匹配），属正常行为。
-- **`Verify, Package & Publish Release` 报 `NameError: name 'dummy' is not defined`**：上游 `test_zwrt_uboot_host.py` 第 5d 节 PROBE-RO 测试用错变量名；`verify_and_package.sh` 会在运行前自动将 `write(dummy)` 热修为 `write(uimg)`，若仍出现请检查上游测试文件是否被替换为新的错误写法。
+- **`Verify, Package & Publish Release` 报 `NameError`（如 `dummy`、`f_uimg`）**：上游 `test_zwrt_uboot_host.py` 的 PROBE-RO / SR1010 用例误用未定义变量名；`scripts/hotfix_upstream_host_test.py` 会在执行宿主测试前自动完成已知热修（统一改用已生成的 `uimg`），并用标准库 `symtable` 做未定义全局变量预检；若上游出现新的变量笔误，会在打包阶段直接给出明确的未定义变量列表，按提示补充窄范围热修后推送即可。
+- **`Deploy Pages Portal` 失败或被跳过**：若 `Verify, Package & Publish Release` 失败，Release 不会发布，门户部署会因 `workflow_run` 条件被跳过；先修复前置构建失败，门户会在成功构建后自动重建。
 - **手动构建跑了但没有新 Release**：对应上游提交已有正式 Release，且未勾选 `force_rebuild` 或填写 `boards_filter`；此时仅执行验证构建。
 - **某目标在 256 KiB 门禁失败**：说明该目标 `.uimg` 超过上游双槽上限，需要上游缩减体积或调整配置，构建会直接失败阻止发布。
 - **缓存不命中**：`ccache` 已按工具链、runner 架构与 CPU 核数分 key；首次构建缓存较慢，后续会自动命中。
