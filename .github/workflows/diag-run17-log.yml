@@ -1,0 +1,47 @@
+name: diag-run17-log
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/diag-run17-log.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: diag/run17-log
+      - name: Download failed run logs and summarize
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: "52908045714"
+        run: |
+          set -uo pipefail
+          mkdir -p diag
+          gh api --paginate "repos/${REPO}/actions/runs/${RUN_ID}/jobs" > diag/jobs.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('diag/jobs.json'))
+          out=[]
+          for j in d.get('jobs',[]):
+              out.append(f"{j['id']}\t{j['name']}\t{j['status']}\t{j.get('conclusion')}\t{j.get('html_url')}")
+          open('diag/joblist.txt','w').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+          while IFS=$'\t' read -r jid name status concl url; do
+            safe=$(echo "$name" | tr -cd 'A-Za-z0-9._-' | cut -c1-80)
+            gh api "repos/${REPO}/actions/jobs/${jid}/logs" > "diag/job_${jid}_${safe}.log" 2> "diag/job_${jid}_err.txt" || true
+          done < diag/joblist.txt
+          grep -inE 'error|fatal|traceback|exception|failed|not found|No such|exit code' diag/job_*.log > diag/err.txt 2>/dev/null || true
+          f=$(grep -l 'Process completed with exit code 1' diag/job_*.log | head -n1 || true)
+          if [ -n "$f" ]; then tail -n 300 "$f" > diag/tail.txt; else ls -S diag/job_*.log | head -n1 | xargs -r tail -n 300 > diag/tail.txt; fi
+          wc -c diag/*.log diag/*.txt || true
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add diag
+          git commit -m "diag: upload logs for run ${RUN_ID}" || true
+          git push origin HEAD:diag/run17-log
