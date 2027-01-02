@@ -1,160 +1,186 @@
-"""Client-side script for the ZWRT U-Boot download portal."""
+"""前端交互：主题切换、机型表逐列筛选、指南页签、全量附件搜索、复制链接 / 命令与回到顶部。"""
 
 JS = r"""
 (function () {
-  "use strict";
+  'use strict';
 
-  // ---------- Theme ----------
-  var THEME_KEY = "zwrt-uboot-portal-theme";
-  function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- 主题（与固件云编译中心一致） ---------------- */
+  var THEME_KEY = 'zwrt-uboot-portal-theme';
+
+  function applyTheme(t) {
+    var dark = t === 'dark';
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    var b = $('#themeToggle');
+    if (b) b.textContent = dark ? '☀️ 浅色' : '🌙 深色';
   }
+
   function initTheme() {
-    var saved = "auto";
-    try { saved = localStorage.getItem(THEME_KEY) || "auto"; } catch (e) {}
-    applyTheme(saved);
-    var btn = document.getElementById("theme-toggle");
-    if (btn) {
-      btn.addEventListener("click", function () {
-        var cur = document.documentElement.getAttribute("data-theme") || "auto";
-        var next = cur === "auto" ? "dark" : (cur === "dark" ? "light" : "auto");
-        applyTheme(next);
-        btn.textContent = next === "auto" ? "◐ 主题" : (next === "dark" ? "☾ 深色" : "☀ 浅色");
-      });
-    }
-  }
-
-  // ---------- Toast ----------
-  var toastEl = null;
-  function toast(msg) {
-    if (!toastEl) {
-      toastEl = document.createElement("div");
-      toastEl.className = "toast";
-      document.body.appendChild(toastEl);
-    }
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastEl._t);
-    toastEl._t = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
-  }
-
-  // ---------- Tabs (production / probes / generic / releases) ----------
-  function initMainTabs() {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-    var panels = {
-      production: document.getElementById("panel-production"),
-      probes: document.getElementById("panel-probes"),
-      generic: document.getElementById("panel-generic"),
-      releases: document.getElementById("panel-releases")
-    };
-    function activate(name) {
-      tabs.forEach(function (t) { t.classList.toggle("active", t.getAttribute("data-tab") === name); });
-      Object.keys(panels).forEach(function (k) {
-        if (panels[k]) { panels[k].classList.toggle("active", k === name); }
-      });
-      var filterWrap = document.getElementById("search-input");
-      var socFilter = document.getElementById("soc-filter");
-      if (filterWrap && socFilter) {
-        var disabled = name === "releases";
-        filterWrap.disabled = disabled;
-        socFilter.disabled = disabled;
-      }
-    }
-    tabs.forEach(function (t) {
-      t.addEventListener("click", function () {
-        var name = t.getAttribute("data-tab") || "production";
-        activate(name);
-        if (history.replaceState) {
-          history.replaceState(null, "", "#" + name);
-        }
-      });
+    var t = 'light';
+    try {
+      t = localStorage.getItem(THEME_KEY) || 'light';
+    } catch (e) { /* ignore */ }
+    applyTheme(t);
+    var b = $('#themeToggle');
+    if (b) b.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
     });
-    var initial = (location.hash || "").replace(/^#/, "");
-    if (initial && panels[initial]) { activate(initial); }
   }
 
-  // ---------- Guide tabs ----------
-  function initGuideTabs() {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll(".guide-tab"));
-    tabs.forEach(function (t) {
-      t.addEventListener("click", function () {
-        var name = t.getAttribute("data-guide") || "telnet";
-        tabs.forEach(function (x) { x.classList.toggle("active", x === t); });
-        ["telnet", "ttl", "tools"].forEach(function (k) {
-          var p = document.getElementById("guide-" + k);
-          if (p) { p.classList.toggle("active", k === name); }
+  /* ---------------- 回到顶部 ---------------- */
+  function initBackToTop() {
+    var btn = document.getElementById('backToTop');
+    if (!btn) return;
+    function update() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      btn.classList.toggle('show', y > 360);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    btn.addEventListener('click', function () {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, 0); }
+    });
+    update();
+  }
+
+  /* ---------------- 机型表逐列筛选 ---------------- */
+  function initTableFilters() {
+    ['production', 'probe', 'generic'].forEach(function (group) {
+      var tbody = document.getElementById(group + 'Tbody');
+      if (!tbody) return;
+      var rows = $$('tr[data-group="' + group + '"]', tbody);
+      if (!rows.length) return;
+      var selects = $$('.field-filter[data-group="' + group + '"]');
+      var reset = document.getElementById(group + 'Reset');
+      var count = document.getElementById(group + 'Count');
+      var empty = document.getElementById(group + 'Empty');
+      var state = {};
+
+      function apply() {
+        var active = false;
+        var visible = 0;
+        var fields = Object.keys(state);
+        fields.forEach(function (f) { if (state[f]) active = true; });
+        rows.forEach(function (row) {
+          var ok = true;
+          fields.forEach(function (f) {
+            if (state[f] && String(row.dataset[f] || '') !== state[f]) ok = false;
+          });
+          row.classList.toggle('hidden', !ok);
+          if (ok) visible += 1;
+        });
+        if (count) {
+          count.textContent = active
+            ? ('匹配 ' + visible + ' / 共 ' + rows.length + ' 款机型')
+            : ('共 ' + rows.length + ' 款机型');
+        }
+        if (reset) reset.disabled = !active;
+        if (empty) empty.classList.toggle('hidden', visible > 0);
+      }
+
+      selects.forEach(function (sel) {
+        var field = sel.dataset.field;
+        state[field] = '';
+        sel.addEventListener('change', function () {
+          state[field] = sel.value;
+          sel.classList.toggle('active', sel.value !== '');
+          apply();
         });
       });
+      if (reset) reset.addEventListener('click', function () {
+        selects.forEach(function (sel) {
+          sel.value = '';
+          sel.classList.remove('active');
+          state[sel.dataset.field] = '';
+        });
+        apply();
+      });
+      apply();
     });
   }
 
-  // ---------- Search & filter ----------
-  function initFilter() {
-    var input = document.getElementById("search-input");
-    var socSel = document.getElementById("soc-filter");
-    if (!input && !socSel) { return; }
-
-    function norm(s) { return (s || "").toLowerCase().trim(); }
-
-    function applyFilter() {
-      var q = norm(input && input.value);
-      var soc = (socSel && socSel.value) || "";
-      var cards = document.querySelectorAll(".target-card");
-      var visibleCount = { production: 0, probes: 0, generic: 0 };
-      cards.forEach(function (card) {
-        var slug = norm(card.getAttribute("data-slug"));
-        var model = norm((card.querySelector(".target-model") || {}).textContent);
-        var cardSoc = norm(card.getAttribute("data-soc"));
-        var group = card.getAttribute("data-tab-group");
-        var okQ = !q || slug.indexOf(q) !== -1 || model.indexOf(q) !== -1 || cardSoc.indexOf(q) !== -1;
-        var okS = !soc || cardSoc === soc;
-        var show = okQ && okS;
-        card.classList.toggle("hidden", !show);
-        if (show && visibleCount[group] !== undefined) { visibleCount[group]++; }
+  /* ---------------- 指南页签 ---------------- */
+  function initGuideTabs() {
+    var tabs = $$('#guideTabs .btn');
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        $$('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        var t = $('#' + b.getAttribute('data-tab'));
+        if (t) t.classList.add('active');
       });
+    });
+  }
+
+  /* ---------------- 全量附件搜索 ---------------- */
+  function initAssetSearch() {
+    var input = document.getElementById('assetSearch');
+    var rows = $$('.asset-row');
+    var groups = $$('.asset-group');
+    var count = document.getElementById('assetCount');
+    var empty = document.getElementById('assetFilterEmpty');
+    if (!input) return;
+
+    function apply() {
+      var q = String(input.value || '').trim().toLowerCase();
+      var visible = 0;
+      rows.forEach(function (row) {
+        var name = row.dataset.name || '';
+        var ok = !q || name.indexOf(q) !== -1;
+        row.classList.toggle('hidden', !ok);
+        if (ok) visible += 1;
+      });
+      groups.forEach(function (g) {
+        var any = !!g.querySelector('.asset-row:not(.hidden)');
+        g.classList.toggle('hidden', !any);
+      });
+      if (count) count.textContent = '显示 ' + visible + ' / ' + rows.length + ' 个文件';
+      if (empty) empty.classList.toggle('hidden', visible > 0 || rows.length === 0);
     }
 
-    if (input) { input.addEventListener("input", applyFilter); }
-    if (socSel) { socSel.addEventListener("change", applyFilter); }
-    applyFilter();
+    input.addEventListener('input', apply);
+    apply();
   }
 
-  // ---------- Copy scp command ----------
-  function initCopyCommand() {
-    document.querySelectorAll(".copy-cmd").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var row = btn.closest(".target-card") ? btn.closest(".target-card").querySelector(".copy-row") : null;
-        if (!row) { return; }
-        var code = row.querySelector("code");
-        var text = code ? code.textContent : "";
-        if (!text) { return; }
-        var show = function () { row.classList.remove("hidden"); };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            show();
-            toast("已复制 scp 上传与执行命令");
-          }).catch(function () {
-            show();
-            toast("请手动复制下方命令");
-          });
-        } else {
-          show();
-          toast("请手动复制下方命令");
-        }
-      });
+  /* ---------------- 复制链接 / 命令（事件委托） ---------------- */
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { window.prompt('复制内容：', text); });
+    } else {
+      window.prompt('复制内容：', text);
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('.copy-btn') : null;
+    if (!t) return;
+    var url = t.getAttribute('data-url') || '';
+    var text = t.getAttribute('data-copy-text') || url;
+    if (!text) return;
+    var old = t.textContent;
+    copyText(text, function () {
+      t.textContent = t.getAttribute('data-copy-label') || '已复制 ✓';
+      setTimeout(function () { t.textContent = old; }, 1400);
     });
+  });
+
+  function boot() {
+    initTheme();
+    initBackToTop();
+    initTableFilters();
+    initGuideTabs();
+    initAssetSearch();
   }
 
-  // ---------- Size meter immediate feedback (none needed, server-rendered) ----------
-
-  // ---------- Bootstrap ----------
-  document.addEventListener("DOMContentLoaded", function () {
-    initTheme();
-    initMainTabs();
-    initGuideTabs();
-    initFilter();
-    initCopyCommand();
-  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 """
